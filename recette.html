@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Grand Livre de Recettes - Édition Sombre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --primary-hover: #d97706;
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --header-bg: #020617;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--header-bg);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+
+        header p {
+            margin: 8px 0 0;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: #1e293b;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        .slide-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .recipe-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .recipe-card:hover {
+            border-color: var(--primary);
+        }
+
+        .recipe-card h3 {
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #334155;
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        ul.ingredients-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        ul.ingredients-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .checked-item {
+            text-decoration: line-through;
+            color: #475569;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+
+        .control-btn {
+            background: var(--border-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .control-btn:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #020617;
+            color: #475569;
+            font-size: 0.85rem;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍳 Le Carnet Culinaires du Monde</h1>
+    <p>Édition Sombre • Diaporama interactif des recettes & ingrédients</p>
+</header>
+
+<div class="slider-nav">
+    <button class="nav-btn active" onclick="showSlide(0)">🥢 Asie</button>
+    <button class="nav-btn" onclick="showSlide(1)">🍔 Amériques</button>
+    <button class="nav-btn" onclick="showSlide(2)">🌮 Mexique</button>
+    <button class="nav-btn" onclick="showSlide(3)">🍅 Méditerranée</button>
+    <button class="nav-btn" onclick="showSlide(4)">🌍 Afrique</button>
+</div>
+
+<div class="slide-container">
+
+    <!-- SLIDE 1 : ASIE -->
+    <div class="slide active" id="slide-0">
+        <div class="slide-title">Recettes d'Asie (Japon, Corée, Chine, Vietnam, Thaïlande, Inde)</div>
+        <div class="recipes-grid">
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Donburi Thon/Saumon</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g de riz cuit</span></li>
+                    <li><input type="checkbox"><span>80g de thon ou saumon en boîte</span></li>
+                    <li><input type="checkbox"><span>1 c. à s. mayo/sriracha</span></li>
+                    <li><input type="checkbox"><span>1/4 de concombre & sésame</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Nouilles Sautées Légumes/Œuf</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g de nouilles blé ou riz</span></li>
+                    <li><input type="checkbox"><span>1 poignée de légumes surgelés</span></li>
+                    <li><input type="checkbox"><span>1 œuf & 1 c. à s. sauce soja</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Onigiri Maison</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g de riz cuit</span></li>
+                    <li><input type="checkbox"><span>50g de thon-mayo ou Kiri</span></li>
+                    <li><input type="checkbox"><span>1 bande d'algue nori</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Soba Japonaises</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g de nouilles soba</span></li>
+                    <li><input type="checkbox"><span>50g légumes croquants & tofu/poulet</span></li>
+                    <li><input type="checkbox"><span>Sauce soja</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Yakimeshi</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g riz de la veille</span></li>
+                    <li><input type="checkbox"><span>50g petits pois & jambon/lardons</span></li>
+                    <li><input type="checkbox"><span>1 œuf & sauce soja</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Bibimbap</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g riz cuit & 50g légumes variés</span></li>
+                    <li><input type="checkbox"><span>50g viande hachée & 1 œuf au plat</span></li>
+                    <li><input type="checkbox"><span>1 c. à c. gochujang</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Kimchi Bokkeumbap</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g riz cuit & 50g kimchi</span></li>
+                    <li><input type="checkbox"><span>50g viande ou tofu</span></li>
+                    <li><input type="checkbox"><span>Huile de sésame</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Gimbap</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 feuille d'algue nori & 150g riz tiède</span></li>
+                    <li><input type="checkbox"><span>Carottes/épinards sautés & omelette</span></li>
+                    <li><input type="checkbox"><span>Jambon ou surimi</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Chine</span><h3>Riz Cantonais</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g riz cuit & 50g petits pois</span></li>
+                    <li><input type="checkbox"><span>50g dés de jambon, 1 œuf & oignon</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Chine</span><h3>Congee</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g riz & 500ml bouillon de poulet</span></li>
+                    <li><input type="checkbox"><span>Filet de sauce soja</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Chine</span><h3>Crêpes à l'oignon</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g farine & 60ml eau chaude</span></li>
+                    <li><input type="checkbox"><span>2 oignons verts hachés, huile & sel</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Vietnam</span><h3>Banh Mi Étudiant</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 baguette & 30g pâté / mayo</span></li>
+                    <li><input type="checkbox"><span>50g crudités marinées & coriandre</span></li>
+                    <li><input type="checkbox"><span>50g poulet rôti</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Vietnam</span><h3>Rouleaux de printemps</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>2 galettes de riz & 30g vermicelles</span></li>
+                    <li><input type="checkbox"><span>Salade, menthe & 4 crevettes/tofu</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Thaïlande</span><h3>Pad Thai express</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g nouilles de riz & 1 œuf</span></li>
+                    <li><input type="checkbox"><span>Pousses de soja, sauce tamarin & cacahuètes</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Thaïlande</span><h3>Nouilles de riz froides thaï</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g nouilles de riz & pousses de soja</span></li>
+                    <li><input type="checkbox"><span>Coriandre, citron vert & cacahuètes</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Japon</span><h3>Vrais Gyoza Maison</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>12 feuilles de pâte à gyoza</span></li>
+                    <li><input type="checkbox"><span>100g de porc haché & 50g de chou blanc émincé</span></li>
+                    <li><input type="checkbox"><span>1 oignon vert haché, ail & gingembre râpé</span></li>
+                    <li><input type="checkbox"><span>1 c. à s. sauce soja & huile de sésame</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Inde</span><h3>Poulet Tikka Masala</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g poulet, 2 c. à s. yaourt & épices</span></li>
+                    <li><input type="checkbox"><span>50ml coulis de tomate & 20ml crème, riz</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 : AMÉRIQUES -->
+    <div class="slide" id="slide-1">
+        <div class="slide-title">Amériques (USA & Canada - Fast-Food & Étudiant)</div>
+        <div class="recipes-grid">
+            <div class="recipe-card"><span class="badge">USA (Fast-Food)</span><h3>Smashburger</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 pain brioché & 100g steak haché</span></li>
+                    <li><input type="checkbox"><span>1 tranche de cheddar, mayo & ketchup</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">USA (Fast-Food)</span><h3>Chili Cheese Fries</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g frites surgelées</span></li>
+                    <li><input type="checkbox"><span>100g haricots rouges en sauce épicée</span></li>
+                    <li><input type="checkbox"><span>40g cheddar râpé</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">USA</span><h3>Mac & Cheese</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g macaronis</span></li>
+                    <li><input type="checkbox"><span>20g beurre, 20g farine & 150ml lait</span></li>
+                    <li><input type="checkbox"><span>50g cheddar</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Canada (Fast-Food)</span><h3>Poutine express</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g frites surgelées</span></li>
+                    <li><input type="checkbox"><span>50g mozzarella ou cheddar en dés</span></li>
+                    <li><input type="checkbox"><span>100ml sauce brune</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">USA (Cajun)</span><h3>Jambalaya</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz, 1 saucisse & 50g crevettes</span></li>
+                    <li><input type="checkbox"><span>Poivron, oignon & épices cajun</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">USA (Sud)</span><h3>Dirty Rice</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz & 50g viande hachée</span></li>
+                    <li><input type="checkbox"><span>Poivron, céleri & oignon</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Canada</span><h3>Riz sauvage aux champignons</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g riz sauvage & 50g champignons</span></li>
+                    <li><input type="checkbox"><span>Oignon & 200ml bouillon</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Canada</span><h3>Salade de riz canadienne</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz cuit & 20g canneberges séchées</span></li>
+                    <li><input type="checkbox"><span>20g noix & légumes frais</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 : MEXIQUE -->
+    <div class="slide" id="slide-2">
+        <div class="slide-title">Mexique</div>
+        <div class="recipes-grid">
+            <div class="recipe-card"><span class="badge">Mexique</span><h3>Burrito Bowl</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>150g riz cuit & 100g haricots rouges</span></li>
+                    <li><input type="checkbox"><span>50g maïs, 1 tomate & 80g poulet/thon</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Mexique</span><h3>Quesadillas express</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 tortilla de blé & 40g cheddar râpé</span></li>
+                    <li><input type="checkbox"><span>50g haricots noirs & 30g maïs</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Mexique</span><h3>Salade mexicaine croquante</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>30g totopos (tortillas grillées)</span></li>
+                    <li><input type="checkbox"><span>Tomate, concombre, maïs, citron vert & cumin</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Mexique</span><h3>Fajitas sautées</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>2 tortillas & 100g émincé de poulet</span></li>
+                    <li><input type="checkbox"><span>Poivron, oignon & épices fajitas</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 : MÉDITERRANÉE & EUROPE -->
+    <div class="slide" id="slide-3">
+        <div class="slide-title">Méditerranée & Europe</div>
+        <div class="recipes-grid">
+            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Pâtes façon grecque</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g penne/fusilli & 40g feta</span></li>
+                    <li><input type="checkbox"><span>6 tomates cerises, olives noires, huile d'olive</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Bowl boulgour/pois chiches</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g boulgour/semoule & 80g pois chiches</span></li>
+                    <li><input type="checkbox"><span>Concombre & sauce yaourt-menthe</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Pizza express sur pain pita</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 pain pita & 2 c. à s. sauce tomate/pesto</span></li>
+                    <li><input type="checkbox"><span>40g mozzarella & légumes</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Légumes grillés sautés</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>Poivron, courgette, aubergine</span></li>
+                    <li><input type="checkbox"><span>Ail & herbes de Provence</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">France (Europe)</span><h3>Quiche Lorraine Express</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 pâte brisée & 100g lardons fumés</span></li>
+                    <li><input type="checkbox"><span>2 œufs, 10cl crème & 40g gruyère</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Europe</span><h3>Salade de pâtes méditerranéenne</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g penne & 40g mozzarella</span></li>
+                    <li><input type="checkbox"><span>Tomates cerises, pesto & basilic</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Wrap poulet-crudités</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 tortilla & 80g restes de poulet</span></li>
+                    <li><input type="checkbox"><span>Salade, tomate & sauce yaourt aux herbes</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Wrap végétarien thon/avocat</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 tortilla & 1/2 avocat écrasé ou thon</span></li>
+                    <li><input type="checkbox"><span>Maïs & épinards frais</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Salade de riz méditerranéenne</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz froid, tomate & concombre</span></li>
+                    <li><input type="checkbox"><span>Feta, olives & huile d'olive</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Salade de riz thon & maïs</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz, 50g thon & 30g maïs</span></li>
+                    <li><input type="checkbox"><span>1 œuf dur & mayo/vinaigrette</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Bowl de quinoa ou boulgour</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>80g quinoa/boulgour & pois chiches</span></li>
+                    <li><input type="checkbox"><span>Concombre, feta & vinaigrette citron</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 : AFRIQUE -->
+    <div class="slide" id="slide-4">
+        <div class="slide-title">Afrique (Tunisie, Sénégal, Mali, Cameroun)</div>
+        <div class="recipes-grid">
+            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Brik à l'œuf</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 feuille de brick & 1 œuf</span></li>
+                    <li><input type="checkbox"><span>30g thon, persil & fromage râpé</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Tajine Tunisien</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>2 œufs & 50g poulet émietté</span></li>
+                    <li><input type="checkbox"><span>1 pomme de terre en dés, persil & fromage</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Fricassé</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>1 petit pain frit</span></li>
+                    <li><input type="checkbox"><span>Thon, pommes de terre bouillies, olives</span></li>
+                    <li><input type="checkbox"><span>1 œuf dur & harissa</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Riz Djerbien</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz vapeur & 50g légumes mélangés</span></li>
+                    <li><input type="checkbox"><span>50g viande (poulet/agneau) & épices</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Riz épicé aux merguez</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz & 2 merguez</span></li>
+                    <li><input type="checkbox"><span>Oignon, poivron & coulis de tomate</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Afrique Noire</span><h3>Jollof Rice Simplifié</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g riz & 100g coulis/concentré tomate</span></li>
+                    <li><input type="checkbox"><span>Oignon, ail, gingembre & 80g poulet</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Afrique Noire</span><h3>Mafé (Poulet arachide)</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g poulet & 2 c. à s. pâte d'arachide</span></li>
+                    <li><input type="checkbox"><span>Oignon, tomate & 100g riz</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Sénégal</span><h3>Poulet Yassa</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>100g poulet & 1 oignon émincé</span></li>
+                    <li><input type="checkbox"><span>Jus de 1/2 citron, moutarde & huile</span></li>
+                </ul>
+            </div>
+            <div class="recipe-card"><span class="badge">Cameroun</span><h3>Ndolé</h3>
+                <ul class="ingredients-list">
+                    <li><input type="checkbox"><span>50g feuilles de ndolé / épinards amers</span></li>
+                    <li><input type="checkbox"><span>30g pâte d'arachides fraîches</span></li>
+                    <li><input type="checkbox"><span>40g crevettes ou viande & ail</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="prevSlide()">← Précédent</button>
+        <button class="control-btn" onclick="nextSlide()">Suivant →</button>
+    </div>
+
+</div>
+
+<footer>
+    Conçu spécialement pour votre carnet de cuisine mondial • Bon appétit !
+</footer>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            navBtns[i].classList.remove('active');
+        });
+        currentSlide = index;
+        slides[currentSlide].classList.add('active');
+        navBtns[currentSlide].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+        let next = currentSlide + 1;
+        if (next >= slides.length) next = 0;
+        showSlide(next);
+    }
+
+    function prevSlide() {
+        let prev = currentSlide - 1;
+        if (prev < 0) prev = slides.length - 1;
+        showSlide(prev);
+    }
+
+    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                this.nextElementSibling.classList.add('checked-item');
+            } else {
+                this.nextElementSibling.classList.remove('checked-item');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

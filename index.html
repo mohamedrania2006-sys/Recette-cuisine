@@ -235,7 +235,7 @@
 
 <header>
     <h1>🍳 Le Carnet Culinaires du Monde</h1>
-    <p>Édition Sombre • Diaporama interactif des recettes, ingrédients & méthodes</p>
+    <p>Édition Sombre • Diaporama interactif des recettes généré dynamiquement via JavaScript</p>
 </header>
 
 <div class="slider-nav">
@@ -247,890 +247,13 @@
     <button class="nav-btn" onclick="showSlide(5)">🍰 Desserts</button>
 </div>
 
-<div class="slide-container">
+<div class="slide-container" id="slides-wrapper">
+    <!-- Contenu généré dynamiquement en JavaScript -->
+</div>
 
-    <!-- SLIDE 1 : ASIE -->
-    <div class="slide active" id="slide-0">
-        <div class="slide-title">Recettes d'Asie (Japon, Corée, Chine, Vietnam, Thaïlande, Inde)</div>
-        <div class="recipes-grid">
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Donburi Thon/Saumon</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g de riz cuit</span></li>
-                    <li><input type="checkbox"><span>80g de thon ou saumon en boîte</span></li>
-                    <li><input type="checkbox"><span>1 c. à s. mayo/sriracha</span></li>
-                    <li><input type="checkbox"><span>1/4 de concombre & sésame</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Disposer le riz chaud dans un bol.</li>
-                    <li>Mélanger le poisson avec la mayonnaise et la sriracha.</li>
-                    <li>Ajouter par-dessus avec les dés de concombre et parsemer de sésame.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Nouilles Sautées Légumes/Œuf</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g de nouilles blé ou riz</span></li>
-                    <li><input type="checkbox"><span>1 poignée de légumes surgelés</span></li>
-                    <li><input type="checkbox"><span>1 œuf & 1 c. à s. sauce soja</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire cuire les nouilles selon les instructions.</li>
-                    <li>Sauter les légumes dans une poêle chaude, puis ajouter les nouilles et l'œuf battu.</li>
-                    <li>Verser la sauce soja, bien mélanger et servir chaud.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Onigiri Maison</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g de riz cuit</span></li>
-                    <li><input type="checkbox"><span>50g de thon-mayo ou Kiri</span></li>
-                    <li><input type="checkbox"><span>1 bande d'algue nori</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Humidifier ses mains et saler légèrement.</li>
-                    <li>Mettre un peu de riz, creuser un puit pour y placer la garniture, puis refermer avec du riz.</li>
-                    <li>Façonner en triangle et appliquer la bande de nori.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Soba Japonaises</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g de nouilles soba</span></li>
-                    <li><input type="checkbox"><span>50g légumes croquants & tofu/poulet</span></li>
-                    <li><input type="checkbox"><span>Sauce soja</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les soba et les rincer à l'eau froide.</li>
-                    <li>Faire sauter les légumes et la protéine choisie à la poêle.</li>
-                    <li>Ajouter les nouilles et la sauce soja, réchauffer 1 min.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Yakimeshi</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g riz de la veille</span></li>
-                    <li><input type="checkbox"><span>50g petits pois & jambon/lardons</span></li>
-                    <li><input type="checkbox"><span>1 œuf & sauce soja</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire revenir les lardons et les petits pois dans une poêle.</li>
-                    <li>Ajouter le riz de la veille en l'émiettant bien.</li>
-                    <li>Creuser un espace pour cuire l'œuf brouillé, mélanger le tout avec un trait de sauce soja.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Bibimbap</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g riz cuit & 50g légumes variés</span></li>
-                    <li><input type="checkbox"><span>50g viande hachée & 1 œuf au plat</span></li>
-                    <li><input type="checkbox"><span>1 c. à c. gochujang</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Disposer le riz chaud au fond d'un bol.</li>
-                    <li>Ajouter les légumes sautés et la viande hachée cuite en sections.</li>
-                    <li>Placer l'œuf au plat au centre avec la pâte gochujang. Mélanger avant de déguster.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Kimchi Bokkeumbap</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g riz cuit & 50g kimchi</span></li>
-                    <li><input type="checkbox"><span>50g viande ou tofu</span></li>
-                    <li><input type="checkbox"><span>Huile de sésame</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire sauter le kimchi émincé et la viande dans une poêle.</li>
-                    <li>Ajouter le riz cuit, un filet de jus de kimchi et l'huile de sésame.</li>
-                    <li>Faire sauter à feu vif pendant 3 à 5 minutes.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Corée du Sud</span><h3>Gimbap</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 feuille d'algue nori & 150g riz tiède</span></li>
-                    <li><input type="checkbox"><span>Carottes/épinards sautés & omelette</span></li>
-                    <li><input type="checkbox"><span>Jambon ou surimi</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Étaler le riz assaisonné sur l'algue nori.</li>
-                    <li>Disposer les garnitures en longueur sur un tiers.</li>
-                    <li>Rouler fermement à l'aide d'une natte en bambou, puis couper en rondelles.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Riz Cantonais</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g riz cuit & 50g petits pois</span></li>
-                    <li><input type="checkbox"><span>50g dés de jambon, 1 œuf & oignon</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire revenir l'oignon, les dés de jambon et les petits pois.</li>
-                    <li>Ajouter le riz cuit et faire sauter.</li>
-                    <li>Incorporer l'œuf battu pour l'amalgamer au riz.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Congee</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g riz & 500ml bouillon de poulet</span></li>
-                    <li><input type="checkbox"><span>Filet de sauce soja</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mettre le riz rincé et le bouillon dans une casserole.</li>
-                    <li>Porter à ébullition puis laisser mijoter à feu doux pendant 30 à 45 min en remuant.</li>
-                    <li>Servir chaud avec un filet de sauce soja.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Crêpes à l'oignon</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g farine & 60ml eau chaude</span></li>
-                    <li><input type="checkbox"><span>2 oignons verts hachés, huile & sel</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Pétrir la farine et l'eau chaude pour former une pâte souple, laisser reposer.</li>
-                    <li>Étaler finement, badigeonner d'huile, saler et parsemer d'oignons verts. Rouler en escargot puis aplatir.</li>
-                    <li>Cuire à la poêle avec un filet d'huile jusqu'à coloration dorée.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Vietnam</span><h3>Banh Mi Étudiant</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 baguette & 30g pâté / mayo</span></li>
-                    <li><input type="checkbox"><span>50g crudités marinées & coriandre</span></li>
-                    <li><input type="checkbox"><span>50g poulet rôti</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Ouvrir la baguette en deux et badigeonner de pâté et de mayonnaise.</li>
-                    <li>Ajouter le poulet émincé et les crudités marinées.</li>
-                    <li>Parsemer généreusement de coriandre fraîche.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Vietnam</span><h3>Rouleaux de printemps</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>2 galettes de riz & 30g vermicelles</span></li>
-                    <li><input type="checkbox"><span>Salade, menthe & 4 crevettes/tofu</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Tremper rapidement la galette de riz dans de l'eau tiède pour l'assouplir.</li>
-                    <li>Disposer les herbes, la salade, les vermicelles cuits et les crevettes coupées.</li>
-                    <li>Rabattre les côtés et rouler serré.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Thaïlande</span><h3>Pad Thai express</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g nouilles de riz & 1 œuf</span></li>
-                    <li><input type="checkbox"><span>Pousses de soja, sauce tamarin & cacahuètes</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Réhydrater les nouilles de riz dans de l'eau chaude.</li>
-                    <li>Les faire sauter au wok avec l'œuf et la sauce tamarin.</li>
-                    <li>Ajouter les pousses de soja et parsemer de cacahuètes concassées.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Thaïlande</span><h3>Nouilles de riz froides thaï</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g nouilles de riz & pousses de soja</span></li>
-                    <li><input type="checkbox"><span>Coriandre, citron vert & cacahuètes</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les nouilles de riz et les rincer à l'eau froide.</li>
-                    <li>Mélanger avec les pousses de soja et arroser de jus de citron vert.</li>
-                    <li>Ajouter la coriandre et les cacahuètes avant de servir frais.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Vrais Gyoza Maison</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>12 feuilles de pâte à gyoza</span></li>
-                    <li><input type="checkbox"><span>100g de porc haché & 50g de chou blanc émincé</span></li>
-                    <li><input type="checkbox"><span>1 oignon vert haché, ail & gingembre râpé</span></li>
-                    <li><input type="checkbox"><span>1 c. à s. sauce soja & huile de sésame</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Bien mélanger le porc, le chou, les aromates et les assaisonnements.</li>
-                    <li>Disposer une cuillère de farce au centre de chaque feuille, humidifier les bords et pincer pour fermer.</li>
-                    <li>Faire dorer le fond dans une poêle huilée, ajouter un fond d'eau, couvrir 5 min pour cuire à la vapeur.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Inde</span><h3>Poulet Tikka Masala</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g poulet, 2 c. à s. yaourt & épices</span></li>
-                    <li><input type="checkbox"><span>50ml coulis de tomate & 20ml crème, riz</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mariner le poulet dans le yaourt et les épices.</li>
-                    <li>Le faire revenir à la poêle jusqu'à coloration.</li>
-                    <li>Ajouter le coulis de tomate et la crème, laisser mijoter quelques minutes et servir avec du riz.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 2 : AMÉRIQUES -->
-    <div class="slide" id="slide-1">
-        <div class="slide-title">Amériques (USA & Canada - Fast-Food & Étudiant)</div>
-        <div class="recipes-grid">
-            <div class="recipe-card"><span class="badge">USA (Fast-Food)</span><h3>Smashburger</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 pain brioché & 100g steak haché</span></li>
-                    <li><input type="checkbox"><span>1 tranche de cheddar, mayo & ketchup</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Former une boule de viande et la poser sur une poêle très chaude.</li>
-                    <li>L'écraser fortement ("smash") à la spatule pour qu'elle devienne fine et croustillante. Saler.</li>
-                    <li>Ajouter le cheddar, laisser fondre et assembler dans le pain avec les sauces.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA (Fast-Food)</span><h3>Chili Cheese Fries</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g frites surgelées</span></li>
-                    <li><input type="checkbox"><span>100g haricots rouges en sauce épicée</span></li>
-                    <li><input type="checkbox"><span>40g cheddar râpé</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les frites au four ou à la friteuse.</li>
-                    <li>Réchauffer les haricots rouges épicés.</li>
-                    <li>Napper les frites de chili chaud et parsemer de cheddar pour le faire fondre.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA</span><h3>Mac & Cheese</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g macaronis</span></li>
-                    <li><input type="checkbox"><span>20g beurre, 20g farine & 150ml lait</span></li>
-                    <li><input type="checkbox"><span>50g cheddar</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire cuire les macaronis.</li>
-                    <li>Préparer un roux avec le beurre et la farine, puis verser le lait progressivement pour épaissir.</li>
-                    <li>Faire fondre le cheddar dans la sauce et mélanger avec les macaronis.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Canada (Fast-Food)</span><h3>Poutine express</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g frites surgelées</span></li>
-                    <li><input type="checkbox"><span>50g mozzarella ou cheddar en dés</span></li>
-                    <li><input type="checkbox"><span>100ml sauce brune</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les frites.</li>
-                    <li>Disposer les dés de fromage par-dessus les frites chaudes.</li>
-                    <li>Napper le tout de sauce brune chaude pour ramollir légèrement le fromage.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA (Cajun)</span><h3>Jambalaya</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz, 1 saucisse & 50g crevettes</span></li>
-                    <li><input type="checkbox"><span>Poivron, oignon & épices cajun</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire revenir la saucisse tranchée, les crevettes et les légumes émincés avec les épices cajun.</li>
-                    <li>Ajouter le riz et de l'eau (ou bouillon).</li>
-                    <li>Couvrir et laisser cuire à feu doux jusqu'à absorption complète.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA (Sud)</span><h3>Dirty Rice</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz & 50g viande hachée</span></li>
-                    <li><input type="checkbox"><span>Poivron, céleri & oignon</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire sauter la viande hachée avec le mélange poivron, céleri et oignon finement hachés.</li>
-                    <li>Incorporer le riz cuit et bien mélanger le tout à la poêle à feu vif.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Canada</span><h3>Riz sauvage aux champignons</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g riz sauvage & 50g champignons</span></li>
-                    <li><input type="checkbox"><span>Oignon & 200ml bouillon</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire revenir l'oignon et les champignons émincés.</li>
-                    <li>Ajouter le riz sauvage et le bouillon de légumes.</li>
-                    <li>Mijoter à couvercle fermé jusqu'à tendreté du riz.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Canada</span><h3>Salade de riz canadienne</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz cuit & 20g canneberges séchées</span></li>
-                    <li><input type="checkbox"><span>20g noix & légumes frais</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger le riz cuit et refroidi avec les canneberges et les noix concassées.</li>
-                    <li>Ajouter des légumes frais coupés en dés et une vinaigrette légère.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 3 : MEXIQUE -->
-    <div class="slide" id="slide-2">
-        <div class="slide-title">Mexique</div>
-        <div class="recipes-grid">
-            <div class="recipe-card"><span class="badge">Mexique</span><h3>Burrito Bowl</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>150g riz cuit & 100g haricots rouges</span></li>
-                    <li><input type="checkbox"><span>50g maïs, 1 tomate & 80g poulet/thon</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Disposer le riz dans un bol creux.</li>
-                    <li>Ajouter par sections les haricots rouges, le maïs, les dés de tomates et la protéine choisie.</li>
-                    <li>Servir avec une sauce salsa ou du citron vert.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Mexique</span><h3>Quesadillas express</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 tortilla de blé & 40g cheddar râpé</span></li>
-                    <li><input type="checkbox"><span>50g haricots noirs & 30g maïs</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Garnir une moitié de tortilla avec le fromage, les haricots et le maïs.</li>
-                    <li>Replier la tortilla en deux.</li>
-                    <li>Faire chauffer à la poêle des deux côtés jusqu'à ce que la tortilla soit croustillante et le fromage fondu.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Mexique</span><h3>Salade mexicaine croquante</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>30g totopos (tortillas grillées)</span></li>
-                    <li><input type="checkbox"><span>Tomate, concombre, maïs, citron vert & cumin</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Couper les tomates et le concombre en petits dés.</li>
-                    <li>Mélanger avec le maïs, le jus de citron vert et une pincée de cumin.</li>
-                    <li>Émietter les totopos sur le dessus juste avant de servir pour garder le croquant.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Mexique</span><h3>Fajitas sautées</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>2 tortillas & 100g émincé de poulet</span></li>
-                    <li><input type="checkbox"><span>Poivron, oignon & épices fajitas</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire sauter l'émincé de poulet avec les lamelles de poivron et d'oignon, assaisonner avec les épices.</li>
-                    <li>Réchauffer les tortillas.</li>
-                    <li>Garnir les tortillas avec la poêlée bien chaude.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 4 : MÉDITERRANÉE & EUROPE -->
-    <div class="slide" id="slide-3">
-        <div class="slide-title">Méditerranée & Europe</div>
-        <div class="recipes-grid">
-            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Pâtes façon grecque</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g penne/fusilli & 40g feta</span></li>
-                    <li><input type="checkbox"><span>6 tomates cerises, olives noires, huile d'olive</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les pâtes al dente et les égoutter.</li>
-                    <li>Mélanger avec les tomates cerises coupées, les olives et la feta émiettée.</li>
-                    <li>Arroser d'un filet d'huile d'olive.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Bowl boulgour/pois chiches</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g boulgour/semoule & 80g pois chiches</span></li>
-                    <li><input type="checkbox"><span>Concombre & sauce yaourt-menthe</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Préparer le boulgour selon les indications.</li>
-                    <li>Disposer dans un bol avec les pois chiches rincés et les dés de concombre.</li>
-                    <li>Napper de sauce yaourt à la menthe.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Pizza express sur pain pita</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 pain pita & 2 c. à s. sauce tomate/pesto</span></li>
-                    <li><input type="checkbox"><span>40g mozzarella & légumes</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Tartiner le pain pita de sauce tomate ou de pesto.</li>
-                    <li>Ajouter la mozzarella et les légumes de votre choix.</li>
-                    <li>Passer au four ou à la poêle couverte 5 à 8 minutes jusqu'à ce que le fromage fonde.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Méditerranée</span><h3>Légumes grillés sautés</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>Poivron, courgette, aubergine</span></li>
-                    <li><input type="checkbox"><span>Ail & herbes de Provence</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Couper les légumes en morceaux réguliers.</li>
-                    <li>Les faire sauter à la poêle avec un filet d'huile, l'ail haché et les herbes de Provence jusqu'à tendreté.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">France (Europe)</span><h3>Quiche Lorraine Express</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 pâte brisée & 100g lardons fumés</span></li>
-                    <li><input type="checkbox"><span>2 œufs, 10cl crème & 40g gruyère</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Disposer la pâte brisée dans un moule. Faire revenir les lardons et les répartir.</li>
-                    <li>Battre les œufs, la crème et le gruyère, puis verser sur les lardons.</li>
-                    <li>Enfourner à 180°C pendant 25 minutes.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Europe</span><h3>Salade de pâtes méditerranéenne</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g penne & 40g mozzarella</span></li>
-                    <li><input type="checkbox"><span>Tomates cerises, pesto & basilic</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire les penne et les passer sous l'eau froide pour stopper la cuisson.</li>
-                    <li>Mélanger avec les tomates cerises coupées, la mozzarella, le pesto et quelques feuilles de basilic.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Wrap poulet-crudités</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 tortilla & 80g restes de poulet</span></li>
-                    <li><input type="checkbox"><span>Salade, tomate & sauce yaourt aux herbes</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Étaler la sauce sur la tortilla.</li>
-                    <li>Ajouter le poulet émietté, la salade et les tomates coupées.</li>
-                    <li>Rouler en serrant bien les côtés.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Wrap végétarien thon/avocat</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 tortilla & 1/2 avocat écrasé ou thon</span></li>
-                    <li><input type="checkbox"><span>Maïs & épinards frais</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Écraser l'avocat directement sur la tortilla.</li>
-                    <li>Ajouter le thon émietté, le maïs et les épinards.</li>
-                    <li>Rouler fermement.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Salade de riz méditerranéenne</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz froid, tomate & concombre</span></li>
-                    <li><input type="checkbox"><span>Feta, olives & huile d'olive</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger le riz cuit et refroidi avec les tomates et le concombre en dés.</li>
-                    <li>Ajouter la feta émiettée, les olives et arroser d'huile d'olive.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Salade de riz thon & maïs</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz, 50g thon & 30g maïs</span></li>
-                    <li><input type="checkbox"><span>1 œuf dur & mayo/vinaigrette</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger le riz froid, le thon, le maïs et l'œuf dur coupé en morceaux.</li>
-                    <li>Assaisonner avec de la mayonnaise ou une vinaigrette.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Étudiant</span><h3>Bowl de quinoa ou boulgour</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>80g quinoa/boulgour & pois chiches</span></li>
-                    <li><input type="checkbox"><span>Concombre, feta & vinaigrette citron</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Cuire le quinoa ou le boulgour et laisser refroidir.</li>
-                    <li>Disposer dans un bol avec les pois chiches, le concombre et la feta.</li>
-                    <li>Arroser d'une vinaigrette au citron.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 5 : AFRIQUE -->
-    <div class="slide" id="slide-4">
-        <div class="slide-title">Afrique (Tunisie, Sénégal, Mali, Cameroun)</div>
-        <div class="recipes-grid">
-            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Brik à l'œuf</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 feuille de brick & 1 œuf</span></li>
-                    <li><input type="checkbox"><span>30g thon, persil & fromage râpé</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Disposer le thon, le persil et le fromage en cercle sur la feuille de brick.</li>
-                    <li>Casser l'œuf au centre. Plier en demi-lune.</li>
-                    <li>Plonger immédiatement dans l'huile chaude pour frire rapidement de chaque côté.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Tajine Tunisien</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>2 œufs & 50g poulet émietté</span></li>
-                    <li><input type="checkbox"><span>1 pomme de terre en dés, persil & fromage</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire cuire les dés de pommes de terre. Mélanger avec le poulet, les œufs battus, le persil et le fromage.</li>
-                    <li>Verser dans un plat allant au four ou cuire à feu doux dans une poêle couverte jusqu'à ce que les œufs soient pris.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Fricassé</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 petit pain frit</span></li>
-                    <li><input type="checkbox"><span>Thon, pommes de terre bouillies, olives</span></li>
-                    <li><input type="checkbox"><span>1 œuf dur & harissa</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Ouvrir le petit pain frit sur le dessus.</li>
-                    <li>Tartiner l'intérieur d'un peu d'harissa.</li>
-                    <li>Garnir avec le thon, les pommes de terre en dés, les olives et des morceaux d'œuf dur.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Riz Djerbien</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz vapeur & 50g légumes mélangés</span></li>
-                    <li><input type="checkbox"><span>50g viande (poulet/agneau) & épices</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger les légumes émincés, la viande en petits morceaux, le riz et les épices.</li>
-                    <li>Cuire l'ensemble à la vapeur (méthode couscoussier) en remuant de temps en temps.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Tunisie</span><h3>Riz épicé aux merguez</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz & 2 merguez</span></li>
-                    <li><input type="checkbox"><span>Oignon, poivron & coulis de tomate</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire dorer les merguez en morceaux, l'oignon et le poivron.</li>
-                    <li>Ajouter le coulis de tomate et le riz, puis l'eau nécessaire.</li>
-                    <li>Couvrir et cuire à feu doux jusqu'à absorption.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Afrique Noire</span><h3>Jollof Rice Simplifié</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g riz & 100g coulis/concentré tomate</span></li>
-                    <li><input type="checkbox"><span>Oignon, ail, gingembre & 80g poulet</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire revenir le poulet, l'oignon, l'ail et le gingembre.</li>
-                    <li>Ajouter le coulis de tomate et laisser mijoter.</li>
-                    <li>Incorporer le riz, ajouter de l'eau, couvrir hermétiquement et cuire à feu doux.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Afrique Noire</span><h3>Mafé (Poulet arachide)</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g poulet & 2 c. à s. pâte d'arachide</span></li>
-                    <li><input type="checkbox"><span>Oignon, tomate & 100g riz</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire dorer le poulet et l'oignon, puis ajouter les morceaux de tomate.</li>
-                    <li>Délayer la pâte d'arachide dans un peu d'eau chaude et l'ajouter dans la cocotte.</li>
-                    <li>Laisser mijoter jusqu'à épaississement de la sauce et servir avec le riz.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Sénégal</span><h3>Poulet Yassa</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g poulet & 1 oignon émincé</span></li>
-                    <li><input type="checkbox"><span>Jus de 1/2 citron, moutarde & huile</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire mariner le poulet avec le jus de citron, la moutarde et les oignons émincés.</li>
-                    <li>Faire saisir le poulet puis ajouter la marinade et un fond d'eau.</li>
-                    <li>Laisser mijoter à couvert jusqu'à ce que les oignons soient fondants.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Cameroun</span><h3>Ndolé</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>50g feuilles de ndolé / épinards amers</span></li>
-                    <li><input type="checkbox"><span>30g pâte d'arachides fraîches</span></li>
-                    <li><input type="checkbox"><span>40g crevettes ou viande & ail</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire blanchir les feuilles de ndolé (ou épinards).</li>
-                    <li>Les faire revenir avec la pâte d'arachide, l'ail et la protéine choisie (crevettes/viande).</li>
-                    <li>Mijoter à feu doux en remuant régulièrement pour éviter que ça n'attache.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- SLIDE 6 : DESSERTS & DOUCEURS -->
-    <div class="slide" id="slide-5">
-        <div class="slide-title">Desserts & Douceurs (France, USA, Japon, Chine)</div>
-        <div class="recipes-grid">
-            <!-- FRANCE -->
-            <div class="recipe-card"><span class="badge">France</span><h3>Mousse au Chocolat Rapide</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g de chocolat noir</span></li>
-                    <li><input type="checkbox"><span>3 œufs (blancs montés en neige)</span></li>
-                    <li><input type="checkbox"><span>1 sachet de sucre vanillé</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire fondre le chocolat noir doucement.</li>
-                    <li>Monter les blancs en neige ferme avec le sucre vanillé.</li>
-                    <li>Incorporer délicatement les jaunes au chocolat fondu, puis incorporer les blancs en neige. Réfrigérer.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">France</span><h3>Crème Brûlée Minute</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>20cl de crème fraîche liquide entière</span></li>
-                    <li><input type="checkbox"><span>2 jaunes d'œufs & 30g de sucre</span></li>
-                    <li><input type="checkbox"><span>1 sachet de sucre vanillé & sucre roux pour caraméliser</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Fouetter les jaunes d'œufs avec le sucre et le sucre vanillé.</li>
-                    <li>Chauffer légèrement la crème et l'incorporer en remuant.</li>
-                    <li>Verser dans des ramequins et cuire au bain-marie au four (150°C, 30 min). Refroidir, saupoudrer de sucre roux et brûler au chalumeau.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">France</span><h3>Tarte Tatin Express en Poêle</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>2 pommes coupées en morceaux</span></li>
-                    <li><input type="checkbox"><span>20g de beurre & 2 c. à s. de sucre</span></li>
-                    <li><input type="checkbox"><span>1 disque de pâte feuilletée</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Fondre le beurre et le sucre dans une poêle pour faire un caramel rapide.</li>
-                    <li>Y déposer les morceaux de pommes et laisser cuire 5 min.</li>
-                    <li>Recouvrir avec le disque de pâte feuilletée en rentrant les bords. Cuire 15 min à couvert, puis retourner sur une assiette.</li>
-                </ol>
-            </div>
-
-            <!-- USA -->
-            <div class="recipe-card"><span class="badge">USA</span><h3>Cheesecake Express en Verrine</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>4 biscuits spéculoos émiettés</span></li>
-                    <li><input type="checkbox"><span>100g de fromage frais (Philadelphia)</span></li>
-                    <li><input type="checkbox"><span>1 c. à s. sucre glace & vanille</span></li>
-                    <li><input type="checkbox"><span>2 c. à s. coulis de fruits rouges</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Émietter les spéculoos au fond des verrines.</li>
-                    <li>Mélanger le fromage frais avec le sucre glace et la vanille, puis verser par-dessus.</li>
-                    <li>Napper de coulis de fruits rouges et réfrigérer.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA</span><h3>Cookie Géant à la Poêle (Skillet Cookie)</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g de farine & 50g de beurre fondu</span></li>
-                    <li><input type="checkbox"><span>40g de sucre roux & pincée de sel</span></li>
-                    <li><input type="checkbox"><span>Une poignée de pépites de chocolat</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger le beurre fondu, le sucre, le sel, puis incorporer la farine pour former une pâte à cookie.</li>
-                    <li>Ajouter les pépites de chocolat.</li>
-                    <li>Étaler directement dans une petite poêle ou un plat adapté et cuire à feu doux (ou au four) 12 minutes.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">USA</span><h3>Brownie Mug Cake Micro-ondes</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>4 c. à s. farine & 2 c. à s. sucre</span></li>
-                    <li><input type="checkbox"><span>2 c. à s. cacao en poudre & beurre fondu</span></li>
-                    <li><input type="checkbox"><span>3 c. à s. de lait</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger directement tous les ingrédients dans une grande tasse (mug).</li>
-                    <li>Remuer énergiquement à la fourchette jusqu'à obtenir une texture lisse.</li>
-                    <li>Cuire au micro-ondes pendant environ 1 minute à pleine puissance.</li>
-                </ol>
-            </div>
-
-            <!-- JAPON -->
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Dorayaki Maison Rapide</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g farine, 50g sucre & 2 œufs</span></li>
-                    <li><input type="checkbox"><span>1 c. à s. de miel & filet d'eau</span></li>
-                    <li><input type="checkbox"><span>Pâte à tartiner ou confiture de haricots rouges</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Battre les œufs, le sucre, le miel et l'eau, puis ajouter la farine pour former une pâte à pancakes.</li>
-                    <li>Cuire de petits cercles de pâte dans une poêle antiadhésive sans matière grasse.</li>
-                    <li>Assembler deux par deux en tartinant de pâte à tartiner ou de confiture au centre.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Mochi / Daifuku Express</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g farine de riz gluant & 50g sucre</span></li>
-                    <li><input type="checkbox"><span>120ml d'eau & fécule de maïs</span></li>
-                    <li><input type="checkbox"><span>Carrés de chocolat pour le cœur</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger la farine de riz gluant, le sucre et l'eau dans un bol allant au micro-ondes.</li>
-                    <li>Chauffer par tranches de 1 minute en remuant jusqu'à obtenir une pâte élastique et translucide.</li>
-                    <li>Façonner des boules sur un plan saupoudré de fécule en y insérant un carré de chocolat au centre.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Taiyaki Express en Gaufrier</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g farine, 1 c. à c. de levure & 1 œuf</span></li>
-                    <li><input type="checkbox"><span>50g de sucre & 10cl de lait</span></li>
-                    <li><input type="checkbox"><span>Chocolat ou confiture pour garnir</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger tous les ingrédients de la pâte jusqu'à consistance homogène.</li>
-                    <li>Verser une louche de pâte dans un gaufrier chaud, ajouter une cuillère de garniture au centre.</li>
-                    <li>Recouvrir d'un peu de pâte et cuire jusqu'à dorure.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Japon</span><h3>Mitarashi Dango (Brochettes de riz)</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g de farine de riz gluant & 80ml d'eau tiède</span></li>
-                    <li><input type="checkbox"><span>2 c. à s. de sauce soja & 2 c. à s. de sucre</span></li>
-                    <li><input type="checkbox"><span>1 c. à c. de fécule de maïs & 50ml d'eau (pour la sauce)</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Mélanger la farine de riz gluant et l'eau tiède pour former une pâte souple, puis façonner des boulettes.</li>
-                    <li>Les plonger dans de l'eau bouillante : lorsqu'elles remontent à la surface, attirer 2 min de plus puis les passer dans l'eau froide. Les piquer sur des pics à brochettes.</li>
-                    <li>Chauffer la sauce soja, le sucre, la fécule et l'eau dans une casserole jusqu'à épaississement, puis napper généreusement les dangos.</li>
-                </ol>
-            </div>
-
-            <!-- CHINE -->
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Tartelettes aux Œufs (Dan Tat)</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>1 rouleau de pâte feuilletée</span></li>
-                    <li><input type="checkbox"><span>1 œuf entier + 1 jaune</span></li>
-                    <li><input type="checkbox"><span>40g de sucre & 10cl de lait tiède</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Découper la pâte feuilletée et en garnir des petits moules à tartelettes.</li>
-                    <li>Fouetter l'œuf, le jaune, le sucre et le lait tiède, puis verser le mélange dans les fonds de tarte.</li>
-                    <li>Cuire au four à 200°C pendant 15 à 20 minutes jusqu'à ce que la crème soit dorée.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Soupe Coco, Mangue & Tapioca</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>40g de perles de tapioca</span></li>
-                    <li><input type="checkbox"><span>200ml de lait de coco & 1 c. à s. de sucre</span></li>
-                    <li><input type="checkbox"><span>1 mangue bien mûre coupée en dés</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Faire cuire les perles de tapioca dans de l'eau bouillante jusqu'à ce qu'elles soient transparentes, puis rincer à l'eau froide.</li>
-                    <li>Mélanger avec le lait de coco et le sucre.</li>
-                    <li>Ajouter les dés de mangue fraîche avant de servir bien frais.</li>
-                </ol>
-            </div>
-            <div class="recipe-card"><span class="badge">Chine</span><h3>Tangyuan (Boules de riz gluant au sésame)</h3>
-                <div class="section-label">Ingrédients</div>
-                <ul class="ingredients-list">
-                    <li><input type="checkbox"><span>100g de farine de riz gluant & eau tiède</span></li>
-                    <li><input type="checkbox"><span>30g de pâte de sésame noir sucrée</span></li>
-                </ul>
-                <div class="section-label">Préparation</div>
-                <ol class="instructions-list">
-                    <li>Pétrir la farine de riz gluant avec l'eau tiède pour obtenir une pâte malléable.</li>
-                    <li>Façonner de petites boules en insérant une noisette de pâte de sésame au centre.</li>
-                    <li>Plonger dans l'eau bouillante jusqu'à ce qu'elles flottent, puis servir dans un bol d'eau chaude légèrement sucrée.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <div class="controls">
-        <button class="control-btn" onclick="prevSlide()">← Précédent</button>
-        <button class="control-btn" onclick="nextSlide()">Suivant →</button>
-    </div>
-
+<div class="controls">
+    <button class="control-btn" onclick="prevSlide()">← Précédent</button>
+    <button class="control-btn" onclick="nextSlide()">Suivant →</button>
 </div>
 
 <footer>
@@ -1138,11 +261,305 @@
 </footer>
 
 <script>
+    const categoriesData = [
+        {
+            title: "Recettes d'Asie (Japon, Corée, Chine, Vietnam, Thaïlande, Inde)",
+            recipes: [
+                { badge: "Japon", name: "Ramen express au miso", ingredients: ["Nouilles instantanées", "Bouillon miso", "Œuf mollet", "Oignon vert"], instructions: ["Faire cuire les nouilles instantanées dans l'eau chaude.", "Ajouter la pâte miso en remuant pour dissoudre.", "Garnir avec l'œuf mollet et l'oignon vert émincé."] },
+                { badge: "Japon", name: "Gyozas poêlés minute", ingredients: ["Raviolis japonais surgelés", "Fond d'eau", "Huile de sésame"], instructions: ["Faire dorer les gyozas dans une poêle huilée.", "Ajouter un fond d'eau, couvrir 5 min pour cuire à la vapeur.", "Laisser évaporer et dorer le fond."] },
+                { badge: "Japon", name: "Takoyaki revisités", ingredients: ["Pâte à pancake salée", "Morceaux de saucisse", "Sauce barbecue", "Mayonnaise"], instructions: ["Verser la pâte dans un moule à takoyaki ou à mini-gaufres.", "Ajouter un morceau de saucisse au centre.", "Cuire, puis napper de sauce barbecue et de mayonnaise."] },
+                { badge: "Japon", name: "Poulet Katsu curry", ingredients: ["Escalope de poulet panée", "Sauce curry japonaise", "Riz blanc cuit"], instructions: ["Faire frire l'escalope de poulet panée jusqu'à ce qu'elle soit croustillante.", "Trancher le poulet et le disposer à côté du riz chaud.", "Napper généreusement de sauce curry chaude."] },
+                { badge: "Japon", name: "Bao buns au porc effiloché", ingredients: ["Pains bao vapeur", "Porc effiloché", "Sauce hoisin", "Concombre en lamelles"], instructions: ["Réchauffer les pains bao à la vapeur.", "Garnir chaque pain avec le porc effiloché.", "Ajouter la sauce hoisin et des lamelles de concombre."] },
+                { badge: "Corée", name: "Bibim Naengmyeon", ingredients: ["Nouilles de sarrasin", "Sauce piquante gochujang", "Concombre", "Œuf dur"], instructions: ["Cuire les nouilles de sarrasin et les rincer à l'eau froide.", "Mélanger avec la sauce piquante.", "Ajouter des lamelles de concombre et un œuf dur coupé en deux."] },
+                { badge: "Thaïlande", name: "Chao Fan (Riz frit thaï)", ingredients: ["Riz cuit", "Crevettes", "Morceaux d'ananas", "Sauce nuoc-mâm", "Épices"], instructions: ["Faire sauter les crevettes et les morceaux d'ananas à la poêle.", "Ajouter le riz cuit et faire sauter à feu vif.", "Assaisonner avec la sauce nuoc-mâm et les épices."] },
+                { badge: "Corée", name: "Tteokbokki au fromage", ingredients: ["Gâteaux de riz coréens (tteok)", "Sauce piquante", "Mozzarella râpée"], instructions: ["Faire mijoter les gâteaux de riz dans la sauce piquante jusqu'à tendreté.", "Parsemer de mozzarella sur le dessus.", "Couvrir pour faire fondre le fromage avant de servir."] },
+                { badge: "Vietnam", name: "Soupe Pho rapide", ingredients: ["Nouilles plates de riz", "Bouillon de bœuf aromatisé", "Lamelles de bœuf", "Herbes fraîches"], instructions: ["Réhydrater les nouilles plates dans l'eau chaude.", "Verser le bouillon de bœuf bouillant par-dessus les lamelles de bœuf crues dans le bol.", "Ajouter les herbes fraîches et servir."] },
+                { badge: "Thaïlande", name: "Salade de mangue verte et crevettes", ingredients: ["Mangue verte râpée", "Crevettes cuites", "Cacahuètes concassées", "Sauce citron-piment"], instructions: ["Râper la mangue verte en julienne.", "Mélanger avec les crevettes et la sauce citron-piment.", "Parsemer de cacahuètes concassées."] },
+                { badge: "Japon", name: "Donburi Thon/Saumon", ingredients: ["150g de riz cuit", "80g de thon ou saumon en boîte", "1 c. à s. mayo/sriracha", "1/4 de concombre & sésame"], instructions: ["Disposer le riz chaud dans un bol.", "Mélanger le poisson avec la mayonnaise et la sriracha.", "Ajouter par-dessus avec les dés de concombre et parsemer de sésame."] },
+                { badge: "Japon", name: "Nouilles Sautées Légumes/Œuf", ingredients: ["80g de nouilles blé ou riz", "1 poignée de légumes surgelés", "1 œuf & 1 c. à s. sauce soja"], instructions: ["Faire cuire les nouilles selon les instructions.", "Sauter les légumes dans une poêle chaude, puis ajouter les nouilles et l'œuf battu.", "Verser la sauce soja, bien mélanger et servir chaud."] },
+                { badge: "Japon", name: "Onigiri Maison", ingredients: ["150g de riz cuit", "50g de thon-mayo ou Kiri", "1 bande d'algue nori"], instructions: ["Humidifier ses mains et saler légèrement.", "Mettre un peu de riz, creuser un puit pour y placer la garniture, puis refermer avec du riz.", "Façonner en triangle et appliquer la bande de nori."] },
+                { badge: "Japon", name: "Soba Japonaises", ingredients: ["80g de nouilles soba", "50g légumes croquants & tofu/poulet", "Sauce soja"], instructions: ["Cuire les soba et les rincer à l'eau froide.", "Faire sauter les légumes et la protéine choisie à la poêle.", "Ajouter les nouilles et la sauce soja, réchauffer 1 min."] },
+                { badge: "Japon", name: "Yakimeshi", ingredients: ["150g riz de la veille", "50g petits pois & jambon/lardons", "1 œuf & sauce soja"], instructions: ["Faire revenir les lardons et les petits pois dans une poêle.", "Ajouter le riz de la veille en l'émiettant bien.", "Creuser un espace pour cuire l'œuf brouillé, mélanger le tout avec un trait de sauce soja."] },
+                { badge: "Corée du Sud", name: "Bibimbap", ingredients: ["150g riz cuit & 50g légumes variés", "50g viande hachée & 1 œuf au plat", "1 c. à c. gochujang"], instructions: ["Disposer le riz chaud au fond d'un bol.", "Ajouter les légumes sautés et la viande hachée cuite en sections.", "Placer l'œuf au plat au centre avec la pâte gochujang. Mélanger avant de déguster."] },
+                { badge: "Corée du Sud", name: "Kimchi Bokkeumbap", ingredients: ["150g riz cuit & 50g kimchi", "50g viande ou tofu", "Huile de sésame"], instructions: ["Faire sauter le kimchi émincé et la viande dans une poêle.", "Ajouter le riz cuit, un filet de jus de kimchi et l'huile de sésame.", "Faire sauter à feu vif pendant 3 à 5 minutes."] },
+                { badge: "Corée du Sud", name: "Gimbap", ingredients: ["1 feuille d'algue nori & 150g riz tiède", "Carottes/épinards sautés & omelette", "Jambon ou surimi"], instructions: ["Étaler le riz assaisonné sur l'algue nori.", "Disposer les garnitures en longueur sur un tiers.", "Rouler fermement à l'aide d'une natte en bambou, puis couper en rondelles."] },
+                { badge: "Chine", name: "Riz Cantonais", ingredients: ["150g riz cuit & 50g petits pois", "50g dés de jambon, 1 œuf & oignon"], instructions: ["Faire revenir l'oignon, les dés de jambon et les petits pois.", "Ajouter le riz cuit et faire sauter.", "Incorporer l'œuf battu pour l'amalgamer au riz."] },
+                { badge: "Chine", name: "Congee", ingredients: ["80g riz & 500ml bouillon de poulet", "Filet de sauce soja"], instructions: ["Mettre le riz rincé et le bouillon dans une casserole.", "Porter à ébullition puis laisser mijoter à feu doux pendant 30 à 45 min en remuant.", "Servir chaud avec un filet de sauce soja."] },
+                { badge: "Chine", name: "Crêpes à l'oignon", ingredients: ["100g farine & 60ml eau chaude", "2 oignons verts hachés, huile & sel"], instructions: ["Pétrir la farine et l'eau chaude pour former une pâte souple, laisser reposer.", "Étaler finement, badigeonner d'huile, saler et parsemer d'oignons verts. Rouler en escargot puis aplatir.", "Cuire à la poêle avec un filet d'huile jusqu'à coloration dorée."] },
+                { badge: "Vietnam", name: "Banh Mi Étudiant", ingredients: ["1 baguette & 30g pâté / mayo", "50g crudités marinées & coriandre", "50g poulet rôti"], instructions: ["Ouvrir la baguette en deux et badigeonner de pâté et de mayonnaise.", "Ajouter le poulet émincé et les crudités marinées.", "Parsemer généreusement de coriandre fraîche."] },
+                { badge: "Vietnam", name: "Rouleaux de printemps", ingredients: ["2 galettes de riz & 30g vermicelles", "Salade, menthe & 4 crevettes/tofu"], instructions: ["Tremper rapidement la galette de riz dans de l'eau tiède pour l'assouplir.", "Disposer les herbes, la salade, les vermicelles cuits et les crevettes coupées.", "Rabattre les côtés et rouler serré."] },
+                { badge: "Thaïlande", name: "Pad Thai express", ingredients: ["80g nouilles de riz & 1 œuf", "Pousses de soja, sauce tamarin & cacahuètes"], instructions: ["Réhydrater les nouilles de riz dans de l'eau chaude.", "Les faire sauter au wok avec l'œuf et la sauce tamarin.", "Ajouter les pousses de soja et parsemer de cacahuètes concassées."] },
+                { badge: "Thaïlande", name: "Nouilles de riz froides thaï", ingredients: ["80g nouilles de riz & pousses de soja", "Coriandre, citron vert & cacahuètes"], instructions: ["Cuire les nouilles de riz et les rincer à l'eau froide.", "Mélanger avec les pousses de soja et arroser de jus de citron vert.", "Ajouter la coriandre et les cacahuètes avant de servir frais."] },
+                { badge: "Japon", name: "Vrais Gyoza Maison", ingredients: ["12 feuilles de pâte à gyoza", "100g de porc haché & 50g de chou blanc émincé", "1 oignon vert haché, ail & gingembre râpé", "1 c. à s. sauce soja & huile de sésame"], instructions: ["Bien mélanger le porc, le chou, les aromates et les assaisonnements.", "Disposer une cuillère de farce au centre de chaque feuille, humidifier les bords et pincer pour fermer.", "Faire dorer le fond dans une poêle huilée, ajouter un fond d'eau, couvrir 5 min pour cuire à la vapeur."] },
+                { badge: "Inde", name: "Poulet Tikka Masala", ingredients: ["100g poulet, 2 c. à s. yaourt & épices", "50ml coulis de tomate & 20ml crème, riz"], instructions: ["Mariner le poulet dans le yaourt et les épices.", "Le faire revenir à la poêle jusqu'à coloration.", "Ajouter le coulis de tomate et la crème, laisser mijoter quelques minutes et servir avec du riz."] },
+                { badge: "Japon", name: "Banh Bao au poulet haché et champignons", ingredients: ["Pâte à bao", "Poulet haché", "Champignons noirs", "Oignon"], instructions: ["Préparer la pâte levée pour les baos.", "Farcir de poulet haché et de champignons émincés.", "Cuire à la vapeur jusqu'à consistance moelleuse."] },
+                { badge: "Chine", name: "Nouilles sautées aux crevettes et sauce soja sucrée", ingredients: ["Nouilles de blé", "Crevettes", "Oignons verts", "Sauce soja sucrée"], instructions: ["Faire sauter les crevettes à la poêle.", "Ajouter les nouilles préalablement cuites.", "Assaisonner avec la sauce soja sucrée et les oignons verts."] },
+                { badge: "Thaïlande", name: "Curry vert de légumes au lait de coco", ingredients: ["Courgettes", "Pousses de bambou", "Poivrons verts", "Pâte de curry vert", "Lait de coco"], instructions: ["Faire revenir la pâte de curry vert avec un peu de lait de coco.", "Ajouter les légumes coupés.", "Verser le reste du lait de coco et mijoter."] },
+                { badge: "Japon", name: "Riz frit à l'ail et aux œufs", ingredients: ["Riz blanc", "Ail", "Ciboule", "Œufs"], instructions: ["Faire sauter l'ail haché dans l'huile.", "Ajouter le riz blanc et les œufs brouillés.", "Parsemer de ciboule fraîche."] },
+                { badge: "Japon", name: "Soupe miso au tofu et wakamé", ingredients: ["Bouillon dashi", "Pâte miso", "Tofu soyeux", "Algues wakamé"], instructions: ["Chauffer le bouillon dashi.", "Y délayer la pâte miso.", "Ajouter les dés de tofu et les algues wakamé réhydratées."] },
+                { badge: "Japon", name: "Poulet mariné au gingembre et soja (Teriyaki express)", ingredients: ["Morceaux de poulet", "Sauce soja", "Gingembre", "Sucre"], instructions: ["Faire poêler les morceaux de poulet.", "Glacer avec le mélange de sauce soja, gingembre et sucre jusqu'à consistance sirupeuse."] },
+                { badge: "Thaïlande", name: "Salade de nouilles de verre aux crevettes (Yum Wonsen)", ingredients: ["Vermicelles de haricots mungo", "Crevettes", "Tomates cerises", "Citron-piment"], instructions: ["Cuire et égoutter les vermicelles.", "Mélanger avec les crevettes, les tomates et la sauce citron-piment."] },
+                { badge: "Corée", name: "Galettes coréennes aux légumes (Pajeon)", ingredients: ["Farine", "Eau", "Ciboule", "Carottes", "Huile"], instructions: ["Mélanger la farine et l'eau pour faire une pâte fluide.", "Incorporer la ciboule et les lamelles de carottes.", "Cuire à la poêle en galette dorée."] },
+                { badge: "Chine", name: "Porc au caramel rapide", ingredients: ["Tranches de porc", "Sucre", "Eau", "Sauce soja"], instructions: ["Réaliser un caramel minute avec le sucre et l'eau.", "Y ajouter les tranches de porc et la sauce soja.", "Mijoter jusqu'à réduction."] },
+                { badge: "Japon", name: "Brochettes de poulet yakitori à la ciboule", ingredients: ["Blancs de poulet", "Ciboule", "Sauce soja", "Sucre"], instructions: ["Alterner morceaux de poulet et ciboule sur des piques.", "Griller à la poêle et badigeonner de sauce soja sucrée."] }
+            ]
+        },
+        {
+            title: "Amériques (USA & Canada - Fast-Food & Étudiant)",
+            recipes: [
+                { badge: "USA", name: "Corn Dog américain", ingredients: ["Saucisses", "Pâte à maïs", "Bâtonnets"], instructions: ["Enrober les saucisses de pâte à maïs sur un bâtonnet.", "Frire dans l'huile chaude jusqu'à ce que ce soit doré et croustillant.", "Servir chaud avec de la moutarde ou du ketchup."] },
+                { badge: "USA", name: "BLT Sandwich", ingredients: ["Pain toasté", "Bacon croustillant", "Laitue", "Tomate", "Mayonnaise"], instructions: ["Toaster les tranches de pain.", "Étaler de la mayonnaise.", "Assembler avec le bacon croustillant, la laitue et les rondelles de tomate."] },
+                { badge: "USA", name: "Clam Chowder express", ingredients: ["Palourdes en boîte", "Pommes de terre", "Crème fraîche", "Maïs"], instructions: ["Faire cuire les dés de pommes de terre dans un bouillon.", "Ajouter les palourdes en boîte, le maïs et la crème fraîche.", "Laisser mijoter doucement jusqu'à épaississement."] },
+                { badge: "USA", name: "Sliders au pulled pork", ingredients: ["Mini-pains à burger", "Porc effiloché", "Sauce barbecue"], instructions: ["Réchauffer le porc effiloché et l'enrober de sauce barbecue.", "Garnir les mini-pains avec la viande.", "Refermer et servir tiède."] },
+                { badge: "USA", name: "Key Lime Pie en verrine", ingredients: ["Biscuits écrasés", "Crème au citron vert", "Chantilly"], instructions: ["Disposer des biscuits écrasés au fond des verrines.", "Ajouter la crème au citron vert par-dessus.", "Terminer avec une touche de chantilly."] },
+                { badge: "USA", name: "Chili con carne classique", ingredients: ["Haricots rouges", "Viande hachée", "Tomates", "Épices tex-mex"], instructions: ["Faire revenir la viande hachée avec les épices tex-mex.", "Ajouter les tomates et les haricots rouges.", "Laisser mijoter à feu doux pendant 20 minutes."] },
+                { badge: "USA", name: "Tater Tots au cheddar", ingredients: ["Pommes de terre râpées en croquettes", "Cheddar râpé"], instructions: ["Cuire les croquettes de pommes de terre au four jusqu'à ce qu'elles soient croustillantes.", "Parsemer de cheddar râpé.", "Passer rapidement sous le gril pour faire fondre."] },
+                { badge: "USA", name: "Buffalo Wings", ingredients: ["Ailes de poulet", "Sauce piquante", "Beurre fondu"], instructions: ["Faire cuire les ailes de poulet au four ou à la friteuse jusqu'à ce qu'elles soient croustillantes.", "Mélanger la sauce piquante avec le beurre fondu.", "Enrober les ailes de poulet de cette sauce avant de servir."] },
+                { badge: "USA", name: "Philly Cheesesteak", ingredients: ["Pain long", "Lamelles de bœuf", "Oignons", "Fromage fondu"], instructions: ["Sauter les lamelles de bœuf et les oignons émincés à la poêle.", "Ajouter le fromage pour qu'il fonde avec la viande.", "Garnir le pain long avec cette préparation."] },
+                { badge: "Canada", name: "Pecan Pie minute", ingredients: ["Pâte brisée", "Noix de pécan", "Sirop d'érable"], instructions: ["Garnir un moule avec la pâte brisée.", "Mélanger les noix de pécan avec le sirop d'érable et verser sur la pâte.", "Cuire au four à 180°C pendant 25 minutes."] },
+                { badge: "USA (Fast-Food)", name: "Smashburger", ingredients: ["1 pain brioché & 100g steak haché", "1 tranche de cheddar, mayo & ketchup"], instructions: ["Former une boule de viande et la poser sur une poêle très chaude.", "L'écraser fortement (\"smash\") à la spatule pour qu'elle devienne fine et croustillante. Saler.", "Ajouter le cheddar, laisser fondre et assembler dans le pain avec les sauces."] },
+                { badge: "USA (Fast-Food)", name: "Chili Cheese Fries", ingredients: ["150g frites surgelées", "100g haricots rouges en sauce épicée", "40g cheddar râpé"], instructions: ["Cuire les frites au four ou à la friteuse.", "Réchauffer les haricots rouges épicés.", "Napper les frites de chili chaud et parsemer de cheddar pour le faire fondre."] },
+                { badge: "USA", name: "Mac & Cheese", ingredients: ["80g macaronis", "20g beurre, 20g farine & 150ml lait", "50g cheddar"], instructions: ["Faire cuire les macaronis.", "Préparer un roux avec le beurre et la farine, puis verser le lait progressivement pour épaissir.", "Faire fondre le cheddar dans la sauce et mélanger avec les macaronis."] },
+                { badge: "Canada (Fast-Food)", name: "Poutine express", ingredients: ["150g frites surgelées", "50g mozzarella ou cheddar en dés", "100ml sauce brune"], instructions: ["Cuire les frites.", "Disposer les dés de fromage par-dessus les frites chaudes.", "Napper le tout de sauce brune chaude pour ramollir légèrement le fromage."] },
+                { badge: "USA (Cajun)", name: "Jambalaya", ingredients: ["100g riz, 1 saucisse & 50g crevettes", "Poivron, oignon & épices cajun"], instructions: ["Faire revenir la saucisse tranchée, les crevettes et les légumes émincés avec les épices cajun.", "Ajouter le riz et de l'eau (ou bouillon).", "Couvrir et laisser cuire à feu doux jusqu'à absorption complète."] },
+                { badge: "USA (Sud)", name: "Dirty Rice", ingredients: ["100g riz & 50g viande hachée", "Poivron, céleri & oignon"], instructions: ["Faire sauter la viande hachée avec le mélange poivron, céleri et oignon finement hachés.", "Incorporer le riz cuit et bien mélanger le tout à la poêle à feu vif."] },
+                { badge: "Canada", name: "Riz sauvage aux champignons", ingredients: ["80g riz sauvage & 50g champignons", "Oignon & 200ml bouillon"], instructions: ["Faire revenir l'oignon et les champignons émincés.", "Ajouter le riz sauvage et le bouillon de légumes.", "Mijoter à couvercle fermé jusqu'à tendreté du riz."] },
+                { badge: "Canada", name: "Salade de riz canadienne", ingredients: ["100g riz cuit & 20g canneberges séchées", "20g noix & légumes frais"], instructions: ["Mélanger le riz cuit et refroidi avec les canneberges et les noix concassées.", "Ajouter des légumes frais coupés en dés et une vinaigrette légère."] },
+                { badge: "USA", name: "Pancakes de patates douces aux herbes", ingredients: ["Purée de patates douces", "Farine", "Œufs", "Persil"], instructions: ["Mélanger la purée de patates douces avec la farine, les œufs et le persil.", "Cuire de petites galettes à la poêle."] },
+                { badge: "USA", name: "Chili dog américain", ingredients: ["Saucisses de hot-dog", "Pains", "Chili con carne", "Cheddar"], instructions: ["Griller les saucisses et les placer dans les pains.", "Napper de chili chaud et parsemer de cheddar."] },
+                { badge: "USA", name: "Sandwich au thon fondu (Tuna Melt)", ingredients: ["Pain de mie", "Thon en boîte", "Mayonnaise", "Cheddar"], instructions: ["Mélanger le thon et la mayonnais, tartiner sur le pain.", "Ajouter une tranche de cheddar et faire fondre au four."] },
+                { badge: "USA", name: "Wraps de poulet croustillant au miel et moutarde", ingredients: ["Tortillas", "Tenders panés", "Salade", "Miel-moutarde"], instructions: ["Garnir les tortillas de tenders panés et de salade.", "Napper de sauce miel-moutarde et rouler."] },
+                { badge: "USA", name: "Salade de macaroni américaine au cheddar", ingredients: ["Coquillettes", "Dés de cheddar", "Céleri", "Mayonnaise"], instructions: ["Cuire et refroidir les coquillettes.", "Mélanger avec le cheddar, le céleri haché et la mayonnaise."] },
+                { badge: "USA", name: "Bagel grillé au beurre de cacahuète et banane", ingredients: ["Bagel", "Beurre de cacahuète", "Banane"], instructions: ["Toaster le bagel.", "Tartiner de beurre de cacahuète et ajouter des rondelles de banane."] },
+                { badge: "USA", name: "Gaufres salées au bacon et cheddar", ingredients: ["Pâte à gaufre", "Bacon", "Cheddar râpé"], instructions: ["Incorporer du bacon émietté et du cheddar dans la pâte à gaufre.", "Cuire au gaufrier."] },
+                { badge: "USA", name: "Boulettes de viande à la sauce barbecue", ingredients: ["Boulettes de bœuf", "Sauce barbecue"], instructions: ["Cuire les boulettes de bœuf.", "Les enrober généreusement de sauce barbecue chaude."] },
+                { badge: "USA", name: "Brownie minute en tasse (Mug brownie)", ingredients: ["Farine", "Sucre", "Cacao", "Beurre", "Eau"], instructions: ["Mélanger les ingrédients dans une tasse.", "Cuire au micro-ondes pendant 1 minute."] },
+                { badge: "USA", name: "Pita garnie de pulled pork et coleslaw", ingredients: ["Pain pita", "Porc effiloché", "Salade de chou"], instructions: ["Ouvrir le pain pita.", "Remplir de porc effiloché chaud et de coleslaw croquant."] }
+            ]
+        },
+        {
+            title: "Mexique",
+            recipes: [
+                { badge: "Mexique", name: "Tostadas au poulet", ingredients: ["Tortillas plates", "Poulet effiloché", "Purée de haricots", "Salade"], instructions: ["Frire ou toaster les tortillas pour qu'elles soient croustillantes.", "Étaler de la purée de haricots noirs.", "Ajouter le poulet effiloché et un peu de salade."] },
+                { badge: "Mexique", name: "Sopes végétariens", ingredients: ["Galettes de maïs épaisses", "Haricots noirs", "Fromage frais"], instructions: ["Cuire les galettes de maïs et pincer les bords pour former un rebord.", "Garnir de haricots noirs écrasés.", "Parsemer de fromage frais."] },
+                { badge: "Mexique", name: "Chilaquiles rouges", ingredients: ["Morceaux de tortillas frits", "Sauce tomate pimentée", "Œufs"], instructions: ["Faire mijoter les morceaux de tortillas frits dans la sauce tomate pimentée.", "Ajouter des œufs pochés ou brouillés par-dessus.", "Servir immédiatement."] },
+                { badge: "Mexique", name: "Flautas au bœuf", ingredients: ["Tortillas", "Bœuf épicé", "Huile de friture"], instructions: ["Rouler les tortillas garnies de bœuf épicé de façon serrée.", "Les faire frire jusqu'à ce qu'elles soient dorées et croustillantes.", "Servir avec de la crème et de la salsa."] },
+                { badge: "Mexique", name: "Elote (Maïs grillé)", ingredients: ["Épis de maïs", "Mayonnaise", "Piment en poudre", "Feta ou cotija"], instructions: ["Griller les épis de maïs à la poêle ou au barbecue.", "Badigeonner généreusement de mayonnaise.", "Saupoudrer de piment et de fromage émietté."] },
+                { badge: "Mexique", name: "Ceviche de poisson rapide", ingredients: ["Poisson blanc", "Jus de citron vert", "Oignon rouge", "Coriandre"], instructions: ["Couper le poisson blanc en petits dés.", "Le faire mariner dans le jus de citron vert pendant 30 minutes.", "Ajouter l'oignon rouge émincé et la coriandre fraîche."] },
+                { badge: "Mexique", name: "Pollo Asado", ingredients: ["Poulet", "Jus d'orange", "Citron vert", "Achiote"], instructions: ["Mariner le poulet dans le jus d'orange, de citron vert et de l'achiote.", "Griller le poulet à la poêle ou au barbecue jusqu'à cuisson complète."] },
+                { badge: "Mexique", name: "Tamales express", ingredients: ["Pâte de maïs", "Farce salée", "Feuilles de maïs"], instructions: ["Préparer la pâte de maïs et la farce.", "Envelopper dans les feuilles de maïs et cuire rapidement à la vapeur."] },
+                { badge: "Mexique", name: "Sopa de Lima", ingredients: ["Bouillon de poulet", "Jus de citron vert", "Tortillas croustillantes", "Avocat"], instructions: ["Préparer un bouillon de poulet parfumé au jus de citron vert.", "Ajouter des lamelles d'avocat et des morceaux de tortillas croustillantes au moment de servir."] },
+                { badge: "Mexique", name: "Agua de Horchata", ingredients: ["Riz", "Lait", "Cannelle", "Vanille"], instructions: ["Faire tremper le riz dans l'eau avec de la cannelle, puis mixer et filtrer.", "Ajouter du lait, un peu de sucre et de la vanille.", "Servir bien frais avec des glaçons."] },
+                { badge: "Mexique", name: "Burrito Bowl", ingredients: ["150g riz cuit & 100g haricots rouges", "50g maïs, 1 tomate & 80g poulet/thon"], instructions: ["Disposer le riz dans un bol creux.", "Ajouter par sections les haricots rouges, le maïs, les dés de tomates et la protéine choisie.", "Servir avec une sauce salsa ou du citron vert."] },
+                { badge: "Mexique", name: "Quesadillas express", ingredients: ["1 tortilla de blé & 40g cheddar râpé", "50g haricots noirs & 30g maïs"], instructions: ["Garnir une moitié de tortilla avec le fromage, les haricots et le maïs.", "Replier la tortilla en deux.", "Faire chauffer à la poêle des deux côtés jusqu'à ce que la tortilla soit croustillante et le fromage fondu."] },
+                { badge: "Mexique", name: "Salade mexicaine croquante", ingredients: ["30g totopos (tortillas grillées)", "Tomate, concombre, maïs, citron vert & cumin"], instructions: ["Couper les tomates et le concombre en petits dés.", "Mélanger avec le maïs, le jus de citron vert et une pincée de cumin.", "Émietter les totopos sur le dessus juste avant de servir pour garder le croquant."] },
+                { badge: "Mexique", name: "Fajitas sautées", ingredients: ["2 tortillas & 100g émincé de poulet", "Poivron, oignon & épices fajitas"], instructions: ["Faire sauter l'émincé de poulet avec les lamelles de poivron et d'oignon, assaisonner avec les épices.", "Réchauffer les tortillas.", "Garnir les tortillas avec la poêlée bien chaude."] },
+                { badge: "Mexique", name: "Tacos de bœuf haché aux haricots rouges", ingredients: ["Tortillas de maïs", "Bœuf haché", "Haricots rouges", "Épices"], instructions: ["Cuire le bœuf haché avec les haricots rouges et les épices.", "Garnir les tortillas chaudes."] },
+                { badge: "Mexique", name: "Quesadillas au poulet et poivrons", ingredients: ["Tortillas", "Poulet effiloché", "Poivrons sautés", "Fromage"], instructions: ["Plier les tortillas avec le poulet, les poivrons et le fromage.", "Poêler jusqu'à fonte."] },
+                { badge: "Mexique", name: "Salade de mangue et avocat au citron vert", ingredients: ["Mangue", "Avocat", "Oignon rouge", "Coriandre", "Citron vert"], instructions: ["Couper la mangue et l'avocat en dés.", "Mélanger avec l'oignon, la coriandre et arroser de citron vert."] },
+                { badge: "Mexique", name: "Nachos gratinés au fromage et salsa", ingredients: ["Tortillas chips", "Cheddar", "Jalapeños", "Salsa"], instructions: ["Disposer les chips dans un plat, parsemer de cheddar et de jalapeños.", "Passer au four pour fondre et servir avec la salsa."] },
+                { badge: "Mexique", name: "Burritos végétariens au riz et maïs", ingredients: ["Tortillas de blé", "Riz", "Maïs", "Haricots", "Fromage"], instructions: ["Rouler les tortillas avec le riz, le maïs, les haricots et le fromage."] },
+                { badge: "Mexique", name: "Œufs brouillés à la mexicaine (Huevos Pericos)", ingredients: ["Œufs", "Tomates", "Oignons"], instructions: ["Brouiller les œufs avec des dés de tomates et d'oignons."] },
+                { badge: "Mexique", name: "Tostadas à la purée d'avocat et œufs durs", ingredients: ["Tortillas croustillantes", "Avocat", "Œufs durs"], instructions: ["Tartiner les tostadas d'avocat écrasé et ajouter des rondelles d'œufs durs."] },
+                { badge: "Mexique", name: "Soupe de tortilla croustillante", ingredients: ["Bouillon tomate", "Tortillas", "Fromage"], instructions: ["Verser le bouillon chaud sur des lanières de tortillas frites et du fromage."] },
+                { badge: "Mexique", name: "Flautas au fromage fondu", ingredients: ["Tortillas", "Fromage", "Huile"], instructions: ["Rouler serré avec du fromage et frire jusqu'à croustillancement."] },
+                { badge: "Mexique", name: "Salade de haricots noirs et maïs frais", ingredients: ["Haricots noirs", "Maïs", "Poivron", "Cumin"], instructions: ["Mélanger haricots, maïs, poivron rouge et vinaigrette au cumin."] }
+            ]
+        },
+        {
+            title: "Méditerranée & Europe",
+            recipes: [
+                { badge: "Méditerranée", name: "Bruschetta tomate-basilic", ingredients: ["Pain grillé", "Ail", "Tomates fraîches", "Basilic", "Huile d'olive"], instructions: ["Faire griller des tranches de pain et les frotter avec de l'ail.", "Garnir avec des dés de tomates fraîches et du basilic ciselé.", "Arroser d'un filet d'huile d'olive."] },
+                { badge: "Méditerranée", name: "Salade Niçoise classique", ingredients: ["Laitue", "Thon", "Œufs durs", "Tomates", "Haricots verts", "Olives noires"], instructions: ["Disposer la laitue au fond du plat.", "Ajouter le thon, les quartiers d'œufs durs, les tomates, les haricots verts et les olives noires.", "Assaisonner avec une vinaigrette classique."] },
+                { badge: "Europe", name: "Tortilla de patatas", ingredients: ["Pommes de terre", "Oignons", "Œufs", "Huile d'olive"], instructions: ["Faire confire les pommes de terre et les oignons tranchés dans l'huile d'olive.", "Battre les œufs, mélanger avec les pommes de terre égouttées.", "Cuire dans une poêle des deux côtés pour former une omelette épaisse."] },
+                { badge: "Europe", name: "Spaghetti Carbonara authentique", ingredients: ["Spaghetti", "Guanciale", "Pecorino romano", "Jaunes d'œufs", "Poivre"], instructions: ["Cuire les spaghetti al dente.", "Faire sauter le guanciale jusqu'à ce qu'il soit croustillant.", "Mélanger les jaunes d'œufs et le pecorino, puis incorporer aux pâtes chaudes hors du feu avec un peu d'eau de cuisson."] },
+                { badge: "Méditerranée", name: "Falafels de pois chiches", ingredients: ["Pois chiches", "Herbes fraîches", "Épices", "Ail"], instructions: ["Mixer les pois chiches trempés (non cuits) avec les herbes, l'ail et les épices.", "Former des boulettes et les cuire au four ou les frire.", "Servir avec une sauce au tahini."] },
+                { badge: "Europe", name: "Galette complète bretonne", ingredients: ["Galette de sarrasin", "Jambon blanc", "Œuf", "Emmental râpé"], instructions: ["Chauffer la galette de sarrasin dans une poêle.", "Disposer l'emmental râpé, le jambon et casser un œuf au centre.", "Replier les bords et laisser cuire."] },
+                { badge: "Méditerranée", name: "Pan con tomate", ingredients: ["Pain", "Ail", "Pulpe de tomate fraîche", "Huile d'olive"], instructions: ["Frotter le pain grillé avec de l'ail.", "Étaler de la pulpe de tomate fraîche sur le pain.", "Arroser d'huile d'olive et saler légèrement."] },
+                { badge: "Méditerranée", name: "Moussaka végétarienne rapide", ingredients: ["Aubergines", "Lentilles en sauce tomate", "Béchamel"], instructions: ["Trancher et faire cuire les aubergines.", "Alterner des couches d'aubergines et de lentilles en sauce tomate dans un plat.", "Napper de béchamel et gratiner au four."] },
+                { badge: "Méditerranée", name: "Panzanella", ingredients: ["Pain rassis", "Tomates", "Concombres", "Oignons rouges", "Vinaigrette"], instructions: ["Couper le pain rassis en morceaux et l'imbiber légèrement d'eau et de vinaigrette.", "Mélanger avec les tomates et concombres en dés et l'oignon rouge.", "Laisser reposer 15 minutes avant de servir."] },
+                { badge: "Europe", name: "Arancini siciliens", ingredients: ["Risotto", "Mozzarella", "Chapelure", "Œuf"], instructions: ["Façonner des boules de risotto froid en insérant un morceau de mozzarella au centre.", "Paner les boules dans l'œuf et la chapelure.", "Frire jusqu'à ce qu'elles soient dorées."] },
+                { badge: "Méditerranée", name: "Pâtes façon grecque", ingredients: ["80g penne/fusilli & 40g feta", "6 tomates cerises, olives noires, huile d'olive"], instructions: ["Cuire les pâtes al dente et les égoutter.", "Mélanger avec les tomates cerises coupées, les olives et la feta émiettée.", "Arroser d'un filet d'huile d'olive."] },
+                { badge: "Méditerranée", name: "Bowl boulgour/pois chiches", ingredients: ["80g boulgour/semoule & 80g pois chiches", "Concombre & sauce yaourt-menthe"], instructions: ["Préparer le boulgour selon les indications.", "Disposer dans un bol avec les pois chiches rincés et les dés de concombre.", "Napper de sauce yaourt à la menthe."] },
+                { badge: "Méditerranée", name: "Pizza express sur pain pita", ingredients: ["1 pain pita & 2 c. à s. sauce tomate/pesto", "40g mozzarella & légumes"], instructions: ["Tartiner le pain pita de sauce tomate ou de pesto.", "Ajouter la mozzarella et les légumes de votre choix.", "Passer au four ou à la poêle couverte 5 à 8 minutes jusqu'à ce que le fromage fonde."] },
+                { badge: "Méditerranée", name: "Légumes grillés sautés", ingredients: ["Poivron, courgette, aubergine", "Ail & herbes de Provence"], instructions: ["Couper les légumes en morceaux réguliers.", "Les faire sauter à la poêle avec un filet d'huile, l'ail haché et les herbes de Provence jusqu'à tendreté."] },
+                { badge: "France (Europe)", name: "Quiche Lorraine Express", ingredients: ["1 pâte brisée & 100g lardons fumés", "2 œufs, 10cl crème & 40g gruyère"], instructions: ["Disposer la pâte brisée dans un moule. Faire revenir les lardons et les répartir.", "Battre les œufs, la crème et le gruyère, puis verser sur les lardons.", "Enfourner à 180°C pendant 25 minutes."] },
+                { badge: "Europe", name: "Salade de pâtes méditerranéenne", ingredients: ["80g penne & 40g mozzarella", "Tomates cerises, pesto & basilic"], instructions: ["Cuire les penne et les passer sous l'eau froide pour stopper la cuisson.", "Mélanger avec les tomates cerises coupées, la mozzarella, le pesto et quelques feuilles de basilic."] },
+                { badge: "Étudiant", name: "Wrap poulet-crudités", ingredients: ["1 tortilla & 80g restes de poulet", "Salade, tomate & sauce yaourt aux herbes"], instructions: ["Étaler la sauce sur la tortilla.", "Ajouter le poulet émietté, la salade et les tomates coupées.", "Rouler en serrant bien les côtés."] },
+                { badge: "Étudiant", name: "Wrap végétarien thon/avocat", ingredients: ["1 tortilla & 1/2 avocat écrasé ou thon", "Maïs & épinards frais"], instructions: ["Écraser l'avocat directement sur la tortilla.", "Ajouter le thon émietté, le maïs et les épinards.", "Rouler fermement."] },
+                { badge: "Étudiant", name: "Salade de riz méditerranéenne", ingredients: ["100g riz froid, tomate & concombre", "Feta, olives & huile d'olive"], instructions: ["Mélanger le riz cuit et refroidi avec les tomates et le concombre en dés.", "Ajouter la feta émiettée, les olives et arroser d'huile d'olive."] },
+                { badge: "Étudiant", name: "Salade de riz thon & maïs", ingredients: ["100g riz, 50g thon & 30g maïs", "1 œuf dur & mayo/vinaigrette"], instructions: ["Mélanger le riz froid, le thon, le maïs et l'œuf dur coupé en morceaux.", "Assaisonner avec de la mayonnaise ou une vinaigrette."] },
+                { badge: "Étudiant", name: "Bowl de quinoa ou boulgour", ingredients: ["80g quinoa/boulgour & pois chiches", "Concombre, feta & vinaigrette citron"], instructions: ["Cuire le quinoa ou le boulgour et laisser refroidir.", "Disposer dans un bol avec les pois chiches, le concombre et la feta.", "Arroser d'une vinaigrette au citron."] },
+                { badge: "Méditerranée", name: "Bruschetta de tapenade noire et tomates", ingredients: ["Pain grillé", "Tapenade", "Tomates"], instructions: ["Tartiner le pain grillé de tapenade noire et rajouter des dés de tomates."] },
+                { badge: "Méditerranée", name: "Salade de pâtes au pesto et tomates cerises", ingredients: ["Penne", "Pesto", "Tomates cerises", "Pignons"], instructions: ["Mélanger des penne cuites avec du pesto et des tomates cerises."] },
+                { badge: "Europe", name: "Oeufs cocotte à la crème et aux herbes", ingredients: ["Œufs", "Crème", "Fines herbes"], instructions: ["Cuire au bain-marie des œufs en ramequin avec de la crème et des herbes."] },
+                { badge: "Méditerranée", name: "Paninis au pesto, mozzarella et tomates", ingredients: ["Pain panini", "Pesto", "Mozzarella", "Tomates"], instructions: ["Garnir le pain de pesto, tomates et mozzarella, puis presser au gril."] },
+                { badge: "Europe", name: "Galette de sarrasin au chèvre et épinards", ingredients: ["Galette", "Épinards", "Chèvre"], instructions: ["Faire tomber des épinards à la poêle et les disposer sur la galette avec du chèvre."] },
+                { badge: "Méditerranée", name: "Salade de tomates, feta et origan", ingredients: ["Tomates", "Feta", "Olives", "Origan"], instructions: ["Trancher les tomates, ajouter la feta, les olives et saupoudrer d'origan."] },
+                { badge: "Europe", name: "Croque-madame classique", ingredients: ["Croque-monsieur", "Œuf au plat"], instructions: ["Surmonter un croque-monsieur traditionnel d'un œuf au plat."] },
+                { badge: "Méditerranée", name: "Spaghetti à la sauce tomate fraîche et basilic", ingredients: ["Spaghetti", "Tomates fraîches", "Basilic", "Huile d'olive"], instructions: ["Enrober les pâtes d'une sauce tomate crue marinée à l'huile et au basilic."] },
+                { badge: "Méditerranée", name: "Bowl de boulgour aux légumes confits", ingredients: ["Boulgour", "Légumes confits", "Pois chiches"], instructions: ["Mélanger le boulgour avec des légumes confits à l'huile d'olive."] },
+                { badge: "Méditerranée", name: "Pizza blanche express à la ricotta", ingredients: ["Pâte à pizza", "Ricotta", "Ail", "Mozzarella"], instructions: ["Étaler la ricotta et la mozzarella sur la pâte, ajouter l'ail et cuire."] }
+            ]
+        },
+        {
+            title: "Afrique (Tunisie, Sénégal, Mali, Cameroun)",
+            recipes: [
+                { badge: "Afrique", name: "Attieké au thon", ingredients: ["Semoule de manioc fermentée", "Thon en boîte", "Oignons et tomates marinés"], instructions: ["Réhydrater l'attieké à la vapeur ou avec un peu d'eau.", "Mélanger avec le thon.", "Servir avec les oignons et tomates finement marinés au citron."] },
+                { badge: "Afrique", name: "Chakchouka aux merguez", ingredients: ["Œufs", "Sauce poivrons-tomates", "Merguez"], instructions: ["Faire cuire les merguez à la poêle et réserver.", "Préparer la sauce aux poivrons et tomates.", "Pocher les œufs dedans et ajouter les merguez."] },
+                { badge: "Afrique", name: "Kelewele", ingredients: ["Bananes plantains mûres", "Piment", "Gingembre", "Huile de friture"], instructions: ["Couper les bananes plantains en dés.", "Les mariner avec du piment, du gingembre et du sel.", "Frire les dés de bananes jusqu'à coloration dorée."] },
+                { badge: "Afrique", name: "Poulet DG", ingredients: ["Poulet", "Plantains frits", "Légumes sautés", "Sauce savoureuse"], instructions: ["Faire sauter le poulet et les légumes.", "Frire les plantains séparément.", "Mélanger le tout dans une sauce savoureuse et mijoter quelques minutes."] },
+                { badge: "Afrique", name: "Suya", ingredients: ["Brochettes de bœuf", "Arachide moulue", "Épices pimentées"], instructions: ["Enrober les brochettes de bœuf d'arachide moulue et d'épices pimentées.", "Griller les brochettes à feu vif."] },
+                { badge: "Afrique", name: "Couscous express aux légumes", ingredients: ["Semoule de couscous", "Bouillon épicé", "Légumes de saison"], instructions: ["Préparer la semoule de couscous avec de l'eau chaude.", "Cuire les légumes de saison dans un bouillon épicé.", "Servir le bouillon sur la semoule."] },
+                { badge: "Afrique", name: "Mloukhia", ingredients: ["Feuilles de corète verte hachées", "Viande de bœuf", "Bouillon"], instructions: ["Faire mijoter les feuilles de corète moulues avec de l'huile et de la viande de bœuf pendant plusieurs heures.", "Servir chaud avec du pain."] },
+                { badge: "Afrique", name: "Fatayer épinards-feta", ingredients: ["Pâte à chausson", "Épinards", "Fromage feta"], instructions: ["Préparer des petits chaussons de pâte farcis d'épinards cuits et de feta émiettée.", "Cuire au four jusqu'à ce qu'ils soient dorés."] },
+                { badge: "Afrique", name: "Salade de patates douces", ingredients: ["Patates douces rôties", "Oignons rouges", "Coriandre", "Vinaigrette citronnée"], instructions: ["Rôtir les cubes de patates douces au four.", "Mélanger avec des oignons rouges émincés et de la coriandre.", "Arroser de vinaigrette citronnée."] },
+                { badge: "Afrique", name: "Puff Puff", ingredients: ["Pâte à beignets sucrée", "Huile de friture"], instructions: ["Préparer une pâte à beignets légère et laisser lever.", "Former des boules de pâte à la main et les plonger dans l'huile chaude.", "Frire jusqu'à ce qu'elles soient dorées."] },
+                { badge: "Tunisie", name: "Brik à l'œuf", ingredients: ["1 feuille de brick & 1 œuf", "30g thon, persil & fromage râpé"], instructions: ["Disposer le thon, le persil et le fromage en cercle sur la feuille de brick.", "Casser l'œuf au centre. Plier en demi-lune.", "Plonger immédiatement dans l'huile chaude pour frire rapidement de chaque côté."] },
+                { badge: "Tunisie", name: "Tajine Tunisien", ingredients: ["2 œufs & 50g poulet émietté", "1 pomme de terre en dés, persil & fromage"], instructions: ["Faire cuire les dés de pommes de terre. Mélanger avec le poulet, les œufs battus, le persil et le fromage.", "Verser dans un plat allant au four ou cuire à feu doux dans une poêle couverte jusqu'à ce que les œufs soient pris."] },
+                { badge: "Tunisie", name: "Fricassé", ingredients: ["1 petit pain frit", "Thon, pommes de terre bouillies, olives", "1 œuf dur & harissa"], instructions: ["Ouvrir le petit pain frit sur le dessus.", "Tartiner l'intérieur d'un peu d'harissa.", "Garnir avec le thon, les pommes de terre en dés, les olives et des morceaux d'œuf dur."] },
+                { badge: "Tunisie", name: "Riz Djerbien", ingredients: ["100g riz vapeur & 50g légumes mélangés", "50g viande (poulet/agneau) & épices"], instructions: ["Mélanger les légumes émincés, la viande en petits morceaux, le riz et les épices.", "Cuire l'ensemble à la vapeur (méthode couscoussier) en remuant de temps en temps."] },
+                { badge: "Tunisie", name: "Riz épicé aux merguez", ingredients: ["100g riz & 2 merguez", "Oignon, poivron & coulis de tomate"], instructions: ["Faire dorer les merguez en morceaux, l'oignon et le poivron.", "Ajouter le coulis de tomate et le riz, puis l'eau nécessaire.", "Couvrir et cuire à feu doux jusqu'à absorption."] },
+                { badge: "Afrique Noire", name: "Jollof Rice Simplifié", ingredients: ["100g riz & 100g coulis/concentré tomate", "Oignon, ail, gingembre & 80g poulet"], instructions: ["Faire revenir le poulet, l'oignon, l'ail et le gingembre.", "Ajouter le coulis de tomate et laisser mijoter.", "Incorporer le riz, ajouter de l'eau, couvrir hermétiquement et cuire à feu doux."] },
+                { badge: "Afrique Noire", name: "Mafé (Poulet arachide)", ingredients: ["100g poulet & 2 c. à s. pâte d'arachide", "Oignon, tomate & 100g riz"], instructions: ["Faire dorer le poulet et l'oignon, puis ajouter les morceaux de tomate.", "Délayer la pâte d'arachide dans un peu d'eau chaude et l'ajouter dans la cocotte.", "Laisser mijoter jusqu'à épaississement de la sauce et servir avec le riz."] },
+                { badge: "Sénégal", name: "Poulet Yassa", ingredients: ["100g poulet & 1 oignon émincé", "Jus de 1/2 citron, moutarde & huile"], instructions: ["Faire mariner le poulet avec le jus de citron, la moutarde et les oignons émincés.", "Faire saisir le poulet puis ajouter la marinade et un fond d'eau.", "Laisser mijoter à couvert jusqu'à ce que les oignons soient fondants."] },
+                { badge: "Cameroun", name: "Ndolé", ingredients: ["50g feuilles de ndolé / épinards amers", "30g pâte d'arachides fraîches", "40g crevettes ou viande & ail"], instructions: ["Faire blanchir les feuilles de ndolé (ou épinards).", "Les faire revenir avec la pâte d'arachide, l'ail et la protéine choisie (crevettes/viande).", "Mijoter à feu doux en remuant régulièrement pour éviter que ça n'attache."] },
+                { badge: "Afrique", name: "Attieké aux œufs durs et oignons frits", ingredients: ["Semoule de manioc", "Œufs durs", "Oignons", "Huile"], instructions: ["Réhydrater la semoule de manioc.", "Cuire les œufs durs et les couper en rondelles.", "Faire frire les oignons et les disposer sur l'attieké avec les œufs."] },
+                { badge: "Afrique", name: "Chakchouka aux épinards et feta", ingredients: ["Épinards frais", "Tomates", "Œufs", "Feta"], instructions: ["Faire tomber les épinards à la poêle avec les tomates.", "Creuser des cavités et y casser les œufs.", "Parsemer de feta émiettée et cuire à couvert."] },
+                { badge: "Afrique", name: "Brochettes de bœuf aux épices suya", ingredients: ["Bœuf émincé", "Poudre d'arachide", "Épices suya", "Piment"], instructions: ["Mariner le bœuf avec la poudre d'arachide et les épices suya.", "Enfiler sur des brochettes.", "Griller à feu vif."] },
+                { badge: "Afrique", name: "Salade de concombres et tomates à l'africaine", ingredients: ["Concombres", "Tomates", "Oignon rouge", "Vinaigrette"], instructions: ["Couper les concombres et les tomates en dés.", "Émincer finement l'oignon rouge.", "Mélanger le tout avec une vinaigrette légère."] },
+                { badge: "Afrique", name: "Riz sénégalais au poisson (Thiéboudienne express)", ingredients: ["Riz", "Filet de poisson", "Bouillon", "Légumes"], instructions: ["Mijoter le poisson et les légumes dans un bouillon concentré.", "Cuire le riz directement dans le bouillon réduit.", "Servir chaud."] },
+                { badge: "Afrique", name: "Poulet frit croustillant aux épices locales", ingredients: ["Morceaux de poulet", "Épices", "Farine", "Huile de friture"], instructions: ["Mariner le poulet avec les épices.", "Enrober légèrement de farine.", "Frir dans l'huile chaude jusqu'à l'obtention d'une croûte dorée."] },
+                { badge: "Afrique", name: "Beignets de maïs sucrés-salés", ingredients: ["Farine de maïs", "Sucre", "Sel", "Eau", "Huile"], instructions: ["Mélanger la farine de maïs avec un soupçon de sucre et de sel.", "Former une pâte homogène et façonner des boules.", "Frire jusqu'à dorure."] },
+                { badge: "Afrique", name: "Boulettes de poisson à la sauce tomate pimentée", ingredients: ["Chair de poisson blanc", "Tomates", "Piment", "Oignon"], instructions: ["Former des boulettes avec la chair de poisson.", "Les faire mijoter dans une sauce tomate relevée au piment.", "Servir chaud."] },
+                { badge: "Afrique", name: "Purée de patates douces au lait de coco", ingredients: ["Patates douces", "Lait de coco", "Sel", "Épices"], instructions: ["Cuire les patates douces à l'eau ou à la vapeur.", "Les réduire en purée en incorporant le lait de coco.", "Assaisonner selon les goûts."] },
+                { badge: "Afrique", name: "Galettes de mil ou de sorgho", ingredients: ["Farine de mil ou de sorgho", "Eau", "Sel", "Huile"], instructions: ["Mélanger la farine avec de l'eau et du sel pour former une pâte.", "Étaler en fines galettes.", "Cuire à la poêle avec un peu d'huile."] }
+            ]
+        },
+        {
+            title: "Desserts & Douceurs (France, USA, Japon, Chine)",
+            recipes: [
+                { badge: "France", name: "Tiramisu express en verrine", ingredients: ["Boudoirs", "Café", "Mascarpone", "Cacao"], instructions: ["Imbiber les boudoirs de café.", "Fouetter le mascarpone avec un peu de sucre.", "Alterner couches de biscuits et de crème, puis saupoudrer de cacao."] },
+                { badge: "France", name: "Crêpes suzette minute", ingredients: ["Crêpes fines", "Beurre", "Sucre", "Jus d'orange"], instructions: ["Chauffer du beurre et du sucre dans une poêle.", "Ajouter le jus d'orange pour faire un sirop.", "Y napper les crêpes pliées en triangles."] },
+                { badge: "France", name: "Île flottante rapide", ingredients: ["Œufs à la neige", "Crème anglaise en brique", "Caramel liquide"], instructions: ["Disposer les œufs à la neige sur de la crème anglaise.", "Napper de caramel liquide avant de servir."] },
+                { badge: "France", name: "Panna cotta vanille-coulis", ingredients: ["Crème", "Vanille", "Coulis de fruits"], instructions: ["Faire bouillir la crème avec la vanille, verser dans des ramequins et laisser figer.", "Napper de coulis de fruits avant de déguster."] },
+                { badge: "France", name: "Churros maison express", ingredients: ["Pâte à choux", "Sucre", "Cannelle", "Huile de friture"], instructions: ["Former des bâtonnets de pâte à choux.", "Les frire dans l'huile chaude.", "Les enrober de sucre et de cannelle."] },
+                { badge: "France", name: "Beignets de pommes rapides", ingredients: ["Rondelles de pommes", "Pâte à beignets", "Huile"], instructions: ["Tremper les rondelles de pommes dans une pâte à beignets.", "Les frire jusqu'à ce qu'elles soient dorées."] },
+                { badge: "France", name: "Fondant au chocolat cœur coulant", ingredients: ["Chocolat", "Beurre", "Œufs", "Sucre", "Farine"], instructions: ["Mélanger les ingrédients pour former une pâte à gâteau.", "Cuire brièvement au four pour garder le cœur coulant."] },
+                { badge: "France", name: "Salade de fruits exotiques", ingredients: ["Mangue", "Ananas", "Passion", "Menthe", "Citron vert"], instructions: ["Couper les fruits en dés.", "Mélanger avec les fruits de la passion, de la menthe ciselée et du jus de citron vert."] },
+                { badge: "France", name: "Clafoutis cerises express", ingredients: ["Cerises dénoyautées", "Appareil à flan"], instructions: ["Disposer les cerises dans un plat beurré.", "Verser l'appareil à flan par-dessus.", "Cuire au four jusqu'à dorure."] },
+                { badge: "Belgique", name: "Gaufres de Liège", ingredients: ["Pâte à gaufre riche", "Morceaux de sucre perlé"], instructions: ["Incorporer les morceaux de sucre perlé dans la pâte à gaufre.", "Cuire dans un gaufrier chaud jusqu'à caramélisation."] },
+                { badge: "France", name: "Mousse au Chocolat Rapide", ingredients: ["100g de chocolat noir", "3 œufs (blancs montés en neige)", "1 sachet de sucre vanillé"], instructions: ["Faire fondre le chocolat noir doucement.", "Monter les blancs en neige ferme avec le sucre vanillé.", "Incorporer délicatement les jaunes au chocolat fondu, puis incorporer les blancs en neige. Réfrigérer."] },
+                { badge: "France", name: "Crème Brûlée Minute", ingredients: ["20cl de crème fraîche", "2 jaunes d'œufs & 30g de sucre", "Sucre vanillé & sucre roux"], instructions: ["Fouetter les jaunes d'œufs avec le sucre et le sucre vanillé.", "Chauffer légèrement la crème et l'incorporer en remuant.", "Verser dans des ramequins et cuire au bain-marie au four (150°C, 30 min). Refroidir, saupoudrer de sucre roux et brûler au chalumeau."] },
+                { badge: "France", name: "Tarte Tatin Express en Poêle", ingredients: ["2 pommes coupées", "20g de beurre & 2 c. à s. de sucre", "1 disque de pâte feuilletée"], instructions: ["Fondre le beurre et le sucre dans une poêle pour faire un caramel rapide.", "Y déposer les morceaux de pommes et laisser cuire 5 min.", "Recouvrir avec le disque de pâte feuilletée en rentrant les bords. Cuire 15 min à couvert, puis retourner sur une assiette."] },
+                { badge: "USA", name: "Cheesecake Express en Verrine", ingredients: ["4 biscuits spéculoos émiettés", "100g de fromage frais", "Sucre glace & vanille", "Coulis de fruits rouges"], instructions: ["Émietter les spéculoos au fond des verrines.", "Mélanger le fromage frais avec le sucre glace et la vanille, puis verser par-dessus.", "Napper de coulis de fruits rouges et réfrigérer."] },
+                { badge: "USA", name: "Cookie Géant à la Poêle", ingredients: ["100g de farine & 50g de beurre fondu", "40g de sucre roux & sel", "Pépites de chocolat"], instructions: ["Mélanger le beurre fondu, le sucre, le sel, puis incorporer la farine pour former une pâte à cookie.", "Ajouter les pépites de chocolat.", "Étaler directement dans une petite poêle ou un plat adapté et cuire à feu doux (ou au four) 12 minutes."] },
+                { badge: "USA", name: "Brownie Mug Cake Micro-ondes", ingredients: ["4 c. à s. farine & 2 c. à s. sucre", "Cacao en poudre & beurre fondu", "Lait"], instructions: ["Mélanger directement tous les ingrédients dans une grande tasse (mug).", "Remuer énergiquement à la fourchette jusqu'à obtenir une texture lisse.", "Cuire au micro-ondes pendant environ 1 minute à pleine puissance."] },
+                { badge: "Japon", name: "Dorayaki Maison Rapide", ingredients: ["100g farine, 50g sucre & 2 œufs", "Miel & eau", "Pâte à tartiner ou confiture de haricots"], instructions: ["Battre les œufs, le sucre, le miel et l'eau, puis ajouter la farine pour former une pâte à pancakes.", "Cuire de petits cercles de pâte dans une poêle antiadhésive sans matière grasse.", "Assembler deux par deux en tartinant de pâte à tartiner ou de confiture au centre."] },
+                { badge: "Japon", name: "Mochi / Daifuku Express", ingredients: ["100g farine de riz gluant & 50g sucre", "120ml d'eau & fécule de maïs", "Carrés de chocolat"], instructions: ["Mélanger la farine de riz gluant, le sucre et l'eau dans un bol allant au micro-ondes.", "Chauffer par tranches de 1 minute en remuant jusqu'à obtenir une pâte élastique et translucide.", "Façonner des boules sur un plan saupoudré de fécule en y insérant un carré de chocolat au centre."] },
+                { badge: "Japon", name: "Taiyaki Express en Gaufrier", ingredients: ["100g farine, levure & 1 œuf", "Sucre & lait", "Chocolat ou confiture"], instructions: ["Mélanger tous les ingrédients de la pâte jusqu'à consistance homogène.", "Verser une louche de pâte dans un gaufrier chaud, ajouter une cuillère de garniture au centre.", "Recouvrir d'un peu de pâte et cuire jusqu'à dorure."] },
+                { badge: "Japon", name: "Mitarashi Dango", ingredients: ["Farine de riz gluant & eau tiède", "Sauce soja & sucre", "Fécule de maïs"], instructions: ["Mélanger la farine de riz gluant et l'eau tiède pour former une pâte souple, puis façonner des boulettes.", "Les plonger dans de l'eau bouillante : lorsqu'elles remontent, attirer 2 min de plus puis les passer dans l'eau froide. Les piquer sur des pics.", "Chauffer la sauce soja, le sucre, la fécule et l'eau dans une casserole jusqu'à épaississement, puis napper généreusement."] },
+                { badge: "Chine", name: "Tartelettes aux Œufs (Dan Tat)", ingredients: ["Pâte feuilletée", "Œuf entier + jaune", "Sucre & lait tiède"], instructions: ["Découper la pâte feuilletée et en garnir des petits moules à tartelettes.", "Fouetter l'œuf, le jaune, le sucre et le lait tiède, puis verser le mélange dans les fonds de tarte.", "Cuire au four à 200°C pendant 15 à 20 minutes jusqu'à ce que la crème soit dorée."] },
+                { badge: "Chine", name: "Soupe Coco, Mangue & Tapioca", ingredients: ["Perles de tapioca", "Lait de coco & sucre", "Mangue mûre"], instructions: ["Faire cuire les perles de tapioca dans de l'eau bouillante jusqu'à ce qu'elles soient transparentes, puis rincer à l'eau froide.", "Mélanger avec le lait de coco et le sucre.", "Ajouter les dés de mangue fraîche avant de servir bien frais."] },
+                { badge: "Chine", name: "Tangyuan", ingredients: ["Farine de riz gluant & eau tiède", "Pâte de sésame noir sucrée"], instructions: ["Pétrir la farine de riz gluant avec l'eau tiède pour obtenir une pâte malléable.", "Façonner de petites boules en insérant une noisette de pâte de sésame au centre.", "Plonger dans l'eau bouillante jusqu'à ce qu'elles flottent, puis servir dans un bol d'eau chaude légèrement sucrée."] },
+                { badge: "France", name: "Mug cake au citron et yaourt", ingredients: ["Farine", "Yaourt", "Jus de citron", "Sucre", "Œuf"], instructions: ["Mélanger tous les ingrédients dans une tasse.", "Cuire au micro-ondes pendant environ 1 minute 30.", "Déguster tiède."] },
+                { badge: "France", name: "Glace express à la banane surgelée", ingredients: ["Bananes mûres surgelées", "Un trait de lait"], instructions: ["Placer les bananes surgelées dans un mixeur.", "Mixer jusqu'à obtenir une texture de crème glacée onctueuse.", "Servir immédiatement."] },
+                { badge: "France", name: "Compote de pommes à la cannelle minute", ingredients: ["Pommes", "Eau", "Cannelle"], instructions: ["Éplucher et couper les pommes en dés.", "Les cuire rapidement dans une casserole avec un fond d'eau et de la cannelle.", "Écraser grossièrement."] },
+                { badge: "France", name: "Riz au lait express au caramel", ingredients: ["Riz rond", "Lait", "Sucre", "Caramel liquide"], instructions: ["Cuire le riz dans le lait sucré à feu doux jusqu'à absorption.", "Laisser refroidir.", "Napper de caramel liquide avant de servir."] },
+                { badge: "France", name: "Petits sablés de maïs", ingredients: ["Farine de blé", "Fécule de maïs", "Beurre", "Sucre"], instructions: ["Mélanger les ingrédients pour former une pâte sableuse.", "Façonner de petits biscuits.", "Cuire au four jusqu'à légère dorure."] },
+                { badge: "France", name: "Crème dessert au chocolat express", ingredients: ["Lait", "Chocolat", "Sucre", "Fécule de maïs"], instructions: ["Chauffer le lait avec le chocolat et le sucre.", "Ajouter la fécule de maïs en remuant constamment pour épaissir.", "Verser en ramequins et réfrigérer."] },
+                { badge: "France", name: "Pains perdus dorés à la poêle", ingredients: ["Pain rassis", "Œuf", "Lait", "Beurre"], instructions: ["Tremper les tranches de pain rassis dans le mélange œuf et lait.", "Les faire dorer à la poêle dans du beurre chaud des deux côtés.", "Servir chaud."] },
+                { badge: "France", name: "Salade d'oranges à la fleur d'oranger et cannelle", ingredients: ["Oranges", "Eau de fleur d'oranger", "Cannelle"], instructions: ["Peler les oranges à vif et couper les quartiers.", "Arroser d'eau de fleur d'oranger et saupoudrer de cannelle.", "Laisser reposer au frais."] },
+                { badge: "France", name: "Petits flans à la vanille au micro-ondes", ingredients: ["Lait", "Œufs", "Sucre vanillé"], instructions: ["Battre les œufs avec le lait et le sucre vanillé.", "Verser dans des tasses individuelles adaptées.", "Cuire par touches au micro-ondes jusqu'à prise."] },
+                { badge: "France", name: "Tartelettes aux fraises sur lit de mascarpone", ingredients: ["Fonds de tartelettes", "Mascarpone", "Sucre", "Fraises fraîches"], instructions: ["Garnir les fonds de tartelettes de crème mascarpone sucrée.", "Disposer les fraises fraîches coupées par-dessus.", "Réfrigérer avant de servir."] }
+            ]
+        }
+    ];
+
     let currentSlide = 0;
-    const slides = document.querySelectorAll('.slide');
-    const navBtns = document.querySelectorAll('.nav-btn');
+    const slidesWrapper = document.getElementById('slides-wrapper');
+
+    function renderSite() {
+        slidesWrapper.innerHTML = '';
+        categoriesData.forEach((category, index) => {
+            let slideDiv = document.createElement('div');
+            slideDiv.className = `slide ${index === 0 ? 'active' : ''}`;
+            slideDiv.id = `slide-${index}`;
+
+            let titleDiv = document.createElement('div');
+            titleDiv.className = 'slide-title';
+            titleDiv.textContent = category.title;
+            slideDiv.appendChild(titleDiv);
+
+            let gridDiv = document.createElement('div');
+            gridDiv.className = 'recipes-grid';
+
+            category.recipes.forEach(recipe => {
+                let card = document.createElement('div');
+                card.className = 'recipe-card';
+                
+                let badgeSpan = document.createElement('span');
+                badgeSpan.className = 'badge';
+                badgeSpan.textContent = recipe.badge;
+                card.appendChild(badgeSpan);
+
+                let h3 = document.createElement('h3');
+                h3.textContent = recipe.name;
+                card.appendChild(h3);
+
+                let ingLabel = document.createElement('div');
+                ingLabel.className = 'section-label';
+                ingLabel.textContent = 'Ingrédients';
+                card.appendChild(ingLabel);
+
+                let ingUl = document.createElement('ul');
+                ingUl.className = 'ingredients-list';
+                recipe.ingredients.forEach(ing => {
+                    let li = document.createElement('li');
+                    let checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    let span = document.createElement('span');
+                    span.textContent = ing;
+                    
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            span.classList.add('checked-item');
+                        } else {
+                            span.classList.remove('checked-item');
+                        }
+                    });
+
+                    li.appendChild(checkbox);
+                    li.appendChild(span);
+                    ingUl.appendChild(li);
+                });
+                card.appendChild(ingUl);
+
+                let prepLabel = document.createElement('div');
+                prepLabel.className = 'section-label';
+                prepLabel.textContent = 'Préparation';
+                card.appendChild(prepLabel);
+
+                let prepOl = document.createElement('ol');
+                prepOl.className = 'instructions-list';
+                recipe.instructions.forEach(step => {
+                    let li = document.createElement('li');
+                    li.textContent = step;
+                    prepOl.appendChild(li);
+                });
+                card.appendChild(prepOl);
+
+                gridDiv.appendChild(card);
+            });
+
+            slideDiv.appendChild(gridDiv);
+            slidesWrapper.appendChild(slideDiv);
+        });
+    }
 
     function showSlide(index) {
+        const slides = document.querySelectorAll('.slide');
+        const navBtns = document.querySelectorAll('.nav-btn');
         slides.forEach((slide, i) => {
             slide.classList.remove('active');
             navBtns[i].classList.remove('active');
@@ -1154,25 +571,21 @@
     }
 
     function nextSlide() {
+        const slides = document.querySelectorAll('.slide');
         let next = currentSlide + 1;
         if (next >= slides.length) next = 0;
         showSlide(next);
     }
 
     function prevSlide() {
+        const slides = document.querySelectorAll('.slide');
         let prev = currentSlide - 1;
         if (prev < 0) prev = slides.length - 1;
         showSlide(prev);
     }
 
-    document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
-        checkbox.addEventListener('change', function() {
-            if (this.checked) {
-                this.nextElementSibling.classList.add('checked-item');
-            } else {
-                this.nextElementSibling.classList.remove('checked-item');
-            }
-        });
+    window.addEventListener('DOMContentLoaded', () => {
+        renderSite();
     });
 </script>
 
